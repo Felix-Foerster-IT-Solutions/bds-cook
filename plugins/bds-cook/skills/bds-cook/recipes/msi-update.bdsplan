@@ -1,0 +1,94 @@
+bds-plan 1
+# Recipe: Install or update an MSI package only if it is missing or older than the target version
+# Use:    bds_tool.py new Name.bdsplan --recipe msi-update --title "..." --description "..." --set "Name=value" ...
+# Values: App Name = display name; wildcards * and ? are allowed here (PowerShell -like), e.g. 7-Zip*
+#         Target Version = version the MSI brings, e.g. 24.09 or 24.9.0.0 (at least two parts)
+#         Msi File = full path, e.g. {DIP}\Vendor\App\setup.msi
+#         Log Name = file name of the msiexec log, without extension
+# Exits:  success "already current" | error "version check failed" | error "msiexec failed" |
+#         error "still not current" | success "restart required" | success
+# The version check is a subroutine, used before and after the installation. It reads
+# DisplayVersion from the uninstall keys (64 and 32 bit) with PowerShell and answers with its
+# exit code. A product that is listed without a version number ends the script with an error
+# instead of being installed over.
+#@body
+Comment === SETUP === parameters and variables
+SetVar AppName = [[App Name]]
+SetVar TargetVersion = [[Target Version]]
+SetVar MsiFile = [[Msi File]]
+SetVar MsiOptions = /qn /norestart
+SetVar MsiLog = {%TEMP%}\[[Log Name]].log
+Comment === CHECK === preconditions, exit early if there is nothing to do
+CallSubroutine ReadVersionState
+Conditional {VersionState} = 3
+    EndBDS
+      RETURNMESSAGE: {AppName} is already at version {TargetVersion} or newer, nothing to do
+      RETURNMODESTR: success
+Comment === RUN === install, uninstall or configure
+LaunchProcess
+  COMMAND: msiexec.exe
+  PARAM: /i "{MsiFile}" {MsiOptions} /l*v "{MsiLog}"
+  RETURNCODES: 0;3010;1641
+  VARNAME: ExitCode
+  ignore_error: 1
+Conditional {BDScript.LastResult} = FAILED
+    EndBDS
+      RETURNMESSAGE: Installation of {AppName} failed: msiexec exit code {ExitCode}, log: {MsiLog}
+      RETURNMODESTR: error
+Comment === VERIFY === confirm the result
+CallSubroutine ReadVersionState
+Conditional {VersionState} <> 3
+    EndBDS
+      RETURNMESSAGE: msiexec reported success (exit code {ExitCode}), but {AppName} is not at version {TargetVersion} (state {VersionState}: 2 = not installed, 4 = older)
+      RETURNMODESTR: error
+Comment === CLEANUP === remove temporary files, reset modes
+Comment === EXIT === result messages and fallback
+Conditional {ExitCode} = 3010
+    EndBDS
+      RETURNMESSAGE: {AppName}: done, restart required (exit code 3010)
+      RETURNMODESTR: success
+EndBDS
+  RETURNMESSAGE: {AppName} is at version {TargetVersion}
+  RETURNMODESTR: success
+Subroutine ReadVersionState
+    SetX64Mode on
+    RunEmbeddedScript
+      SCRIPTLANGUAGE: PowerShell
+      RETURNCODES: 2;3;4
+      VARNAME: VersionState
+      ignore_error: 1
+      SCRIPT:
+        | # Version state of an installed product, read from the uninstall keys (64 and 32 bit).
+        | # Why embedded: compares version numbers over every match in both uninstall views; the building block lookup
+        | #   sees one view at a time and cannot compare several hits.
+        | # Exit codes: 2 = not installed, 3 = installed and current, 4 = installed but older,
+        | #             5 = no name, no version number or not comparable, 99 = unhandled error
+        | $ErrorActionPreference = 'Stop'
+        | trap { exit 99 }
+        | $name = @'
+        | {AppName}
+        | '@
+        | $target = $null
+        | if (-not [version]::TryParse('{TargetVersion}', [ref]$target)) { exit 5 }
+        | $keys = 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\*',
+        |         'HKLM:\SOFTWARE\WOW6432Node\Microsoft\Windows\CurrentVersion\Uninstall\*'
+        | if (-not $name.Trim()) { exit 5 }
+        | $listed = @(Get-ItemProperty -Path $keys -ErrorAction SilentlyContinue |
+        |     Where-Object { $_.DisplayName -and $_.DisplayName -like $name })
+        | if ($listed.Count -eq 0) { exit 2 }
+        | $found = @($listed | Where-Object { $_.DisplayVersion })
+        | if ($found.Count -eq 0) { exit 5 }
+        | $best = $null
+        | foreach ($app in $found) {
+        |     $v = $null
+        |     if (-not [version]::TryParse([string]$app.DisplayVersion, [ref]$v)) { exit 5 }
+        |     if ($null -eq $best -or $v -gt $best) { $best = $v }
+        | }
+        | if ($best -ge $target) { exit 3 }
+        | exit 4
+        |
+    Conditional {BDScript.LastResult} = FAILED
+        EndBDS
+          RETURNMESSAGE: Version check for {AppName} failed with exit code {VersionState} (5 = the product is listed without a comparable version number, 99 = script error)
+          RETURNMODESTR: error
+    SetX64Mode off

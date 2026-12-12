@@ -1,0 +1,46 @@
+bds-plan 1
+# Recipe: Write a value into a custom client variable of the bMS (BMACmd SetCustomVar)
+# Use:    bds_tool.py new Name.bdsplan --recipe client-variable --title "..." --description "..." --set "Name=value" ...
+# Values: Category = category of the custom variable, as defined in the bMC
+#         Variable Name = name of the variable in that category
+#         Value = the value to store; may contain {variables}, e.g. a value the script read before
+# Exits:  error "BMACmd.exe not found" | error "BMACmd failed" | success "handed to the agent"
+# Ran in test 4.3: the value of an existing string variable arrived in the bMC.
+# The variable must exist in the bMC, or the value does not show up there: ask the user for
+# category and name exactly as defined. The client cannot read the value back, and BMACmd
+# answers 0 even for a variable that is not defined (test 4.2). So there is no VERIFY step and
+# success only means "handed to the agent": tell the user to check the value in the bMC once.
+# Not for secrets: the value is part of a command line. See references/bma-command-line.md.
+#@body
+Comment === SETUP === parameters and variables
+SetVar VarCategory = [[Category]]
+SetVar VarName = [[Variable Name]]
+SetVar VarValue = [[Value]]
+SetVar BmaCmd = {BMAPath}\BMACmd.exe
+Comment === CHECK === preconditions, exit early if there is nothing to do
+EvalVar
+  VARNAME: BmaCmdFile
+  SOURCE: FileInfo
+  FileTimes: 0
+  Name: {BmaCmd}
+Conditional {BmaCmdFile} <> FOUND
+    EndBDS
+      RETURNMESSAGE: BMACmd.exe not found: {BmaCmd}
+      RETURNMODESTR: error
+Comment === RUN === install, uninstall or configure
+LaunchProcess
+  COMMAND: {BmaCmd}
+  PARAM: /Cmd:SetCustomVar /Category:"{VarCategory}" /Name:"{VarName}" /Value:"{VarValue}"
+  RETURNCODES: 0
+  VARNAME: ExitCode
+  ignore_error: 1
+Conditional {BDScript.LastResult} = FAILED
+    EndBDS
+      RETURNMESSAGE: Client variable {VarCategory} / {VarName} was not passed on: BMACmd exit code {ExitCode}
+      RETURNMODESTR: error
+Comment === VERIFY === confirm the result
+Comment === CLEANUP === remove temporary files, reset modes
+Comment === EXIT === result messages and fallback
+EndBDS
+  RETURNMESSAGE: Client variable {VarCategory} / {VarName}: value {VarValue} handed to the agent (check it in the bMC)
+  RETURNMODESTR: success

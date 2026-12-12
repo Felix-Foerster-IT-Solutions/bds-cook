@@ -1,0 +1,1081 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<baramundiDeployScript Version="2420" LastChange="08.12.2026 19:07:07">
+<META>
+<INFO Vendor="" Name="" Version="" Author="Felix Förster // IT Solutions" Comment=""/>
+<STATICVARS LoadInstallIni="1">
+<BMSVars></BMSVars>
+</STATICVARS>
+</META>
+<ACTIONS>
+<ACTION type="SetVar" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<VARNAME>ExitCode</VARNAME>
+<VALUE>1</VALUE>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="EvalVar" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<VARNAME>RegExist</VARNAME>
+<SOURCE>Registry</SOURCE>
+<OPTIONS>1</OPTIONS>
+<Properties><PropertyEntry><Param>Key</Param><Value>Software\Example\PrinterLite</Value></PropertyEntry><PropertyEntry><Param>Registry</Param><Value>HKEY_CURRENT_USER</Value></PropertyEntry><PropertyEntry><Param>Value</Param><Value>testWert</Value></PropertyEntry></Properties></DATA>
+</ACTION>
+<ACTION type="EvalVar" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<VARNAME>RegExist</VARNAME>
+<SOURCE>IniFile</SOURCE>
+<OPTIONS>1</OPTIONS>
+<Properties><PropertyEntry><Param>File</Param><Value>C:\temp\test.ini</Value></PropertyEntry><PropertyEntry><Param>Param</Param><Value>TestParameter</Value></PropertyEntry><PropertyEntry><Param>Section</Param><Value>TestSektion</Value></PropertyEntry></Properties></DATA>
+</ACTION>
+<ACTION type="EvalVar" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<VARNAME>RegExist</VARNAME>
+<SOURCE>SubString</SOURCE>
+<OPTIONS>1</OPTIONS>
+<Properties><PropertyEntry><Param>Length</Param><Value>4</Value></PropertyEntry><PropertyEntry><Param>Start</Param><Value>a</Value></PropertyEntry><PropertyEntry><Param>String</Param><Value>String</Value></PropertyEntry></Properties></DATA>
+</ACTION>
+<ACTION type="EvalVar" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<VARNAME>RegExist</VARNAME>
+<SOURCE>StringReplacement</SOURCE>
+<OPTIONS>1</OPTIONS>
+<Properties><PropertyEntry><Param>Replace</Param><Value>e</Value></PropertyEntry><PropertyEntry><Param>Replacement</Param><Value>a</Value></PropertyEntry><PropertyEntry><Param>String</Param><Value>Test</Value></PropertyEntry></Properties></DATA>
+</ACTION>
+<ACTION type="EvalVar" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<VARNAME>RegExist</VARNAME>
+<SOURCE>StringToken</SOURCE>
+<OPTIONS>1</OPTIONS>
+<Properties><PropertyEntry><Param>Delimiter</Param><Value>;</Value></PropertyEntry><PropertyEntry><Param>Index</Param><Value>0</Value></PropertyEntry><PropertyEntry><Param>String</Param><Value>Kette;Hans;Peter</Value></PropertyEntry></Properties></DATA>
+</ACTION>
+<ACTION type="EvalVar" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<VARNAME>RegExist</VARNAME>
+<SOURCE>InstalledSoftwareInfo</SOURCE>
+<OPTIONS>1</OPTIONS>
+<Properties><PropertyEntry><Param>Name</Param><Value>Firefox</Value></PropertyEntry></Properties></DATA>
+</ACTION>
+<ACTION type="EvalVar" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<VARNAME>RegExist</VARNAME>
+<SOURCE>Expression</SOURCE>
+<OPTIONS>1</OPTIONS>
+<Properties><PropertyEntry><Param>Expression</Param><Value>Len(&quot;@AndereVariable@&quot;) &gt; 0</Value></PropertyEntry></Properties></DATA>
+</ACTION>
+<ACTION type="EvalVar" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<VARNAME>RegExist</VARNAME>
+<SOURCE>FileInfo</SOURCE>
+<OPTIONS>1</OPTIONS>
+<Properties><PropertyEntry><Param>FileTimes</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>Name</Param><Value>C:\temp\Gesamt.bds</Value></PropertyEntry></Properties></DATA>
+</ACTION>
+<ACTION type="EvalVar" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<VARNAME>RegExist</VARNAME>
+<SOURCE>ProcessInfo</SOURCE>
+<OPTIONS>1</OPTIONS>
+<Properties><PropertyEntry><Param>Name</Param><Value>ApplicationFrameHost.exe</Value></PropertyEntry></Properties></DATA>
+</ACTION>
+<ACTION type="EvalVar" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<VARNAME>RegExist</VARNAME>
+<SOURCE>XML</SOURCE>
+<OPTIONS>1</OPTIONS>
+<Properties><PropertyEntry><Param>Attribute</Param><Value>/Konfiguration/Programm[@name=&apos;App2&apos;]/Version</Value></PropertyEntry><PropertyEntry><Param>Default</Param><Value>False</Value></PropertyEntry><PropertyEntry><Param>Name</Param><Value>C:\temp\test.xml</Value></PropertyEntry><PropertyEntry><Param>Path</Param><Value>/Konfiguration/Programm/Version</Value></PropertyEntry></Properties></DATA>
+</ACTION>
+<ACTION type="EvalVar" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<VARNAME>RegExist</VARNAME>
+<SOURCE>TextFile</SOURCE>
+<OPTIONS>1</OPTIONS>
+<Properties><PropertyEntry><Param>Index</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>Name</Param><Value>C:\temp\test.txt</Value></PropertyEntry></Properties></DATA>
+</ACTION>
+<ACTION type="EvalVar" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<VARNAME>RegExist</VARNAME>
+<SOURCE>TextFile</SOURCE>
+<OPTIONS>1</OPTIONS>
+<Properties><PropertyEntry><Param>Index</Param><Value/></PropertyEntry><PropertyEntry><Param>Name</Param><Value>C:\temp\test.txt</Value></PropertyEntry></Properties></DATA>
+</ACTION>
+<ACTION type="EvalVar" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<VARNAME>RegExist</VARNAME>
+<SOURCE>bImageFile</SOURCE>
+<OPTIONS>1</OPTIONS>
+<Properties><PropertyEntry><Param>Name</Param><Value>C:\temp\win11.iso</Value></PropertyEntry></Properties></DATA>
+</ACTION>
+<ACTION type="CopyFiles" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<SOURCE>{DIP}\Packages\Mozilla\Firefox</SOURCE>
+<DESTINATION>C:\temp</DESTINATION>
+<FILES>*</FILES>
+<OPTIONS>127</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="CopyFiles" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<SOURCE>{DIP}\Packages\Mozilla\Firefox</SOURCE>
+<DESTINATION>C:\temp</DESTINATION>
+<FILES>install.ini</FILES>
+<OPTIONS>11</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="DeleteFiles" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<NAME>C:\temp\intsall.ini</NAME>
+</DATA>
+</ACTION>
+<ACTION type="MoveFileOrFolder" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<SOURCE>C:\temp</SOURCE>
+<DESTINATION>C:\Logs\Example</DESTINATION>
+</DATA>
+</ACTION>
+<ACTION type="CreateFolder" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<NAME>C:\temp</NAME>
+<OPTIONS>0</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="DeleteFolder" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<NAME>C:\temp</NAME>
+</DATA>
+</ACTION>
+<ACTION type="CreateShortcut" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<NAME>Bezeichnung</NAME>
+<FILENAME>C:\Users\Mustermann\Documents\Default.rdp</FILENAME>
+<ARGEUMENT>Argument</ARGEUMENT>
+<WORKINGDIR>C:\Users\Mustermann\Music</WORKINGDIR>
+<SYMBOL>%SystemRoot%\System32\SHELL32.dll:22</SYMBOL>
+<DESCRIPTION>Beschreibung</DESCRIPTION>
+<RELPATH>Relativer Pfad</RELPATH>
+<USERTYPE>0</USERTYPE>
+<LOCATIONTYPE>1</LOCATIONTYPE>
+<SHOWSTYLE>NORMAL</SHOWSTYLE>
+</DATA>
+</ACTION>
+<ACTION type="DeleteShortcut" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<NAME>Verknüpfung</NAME>
+<USERTYPE>0</USERTYPE>
+<LOCATIONTYPE>1</LOCATIONTYPE>
+</DATA>
+</ACTION>
+<ACTION type="DeleteShortcut" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<NAME>Verknüpfung</NAME>
+<USERTYPE>1</USERTYPE>
+<LOCATIONTYPE>1</LOCATIONTYPE>
+</DATA>
+</ACTION>
+<ACTION type="DeleteShortcut" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<NAME>Verknüpfung</NAME>
+<USERTYPE>2</USERTYPE>
+<LOCATIONTYPE>1</LOCATIONTYPE>
+</DATA>
+</ACTION>
+<ACTION type="DeleteShortcut" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<NAME>Verknüpfung</NAME>
+<USERTYPE>2</USERTYPE>
+<LOCATIONTYPE>0</LOCATIONTYPE>
+</DATA>
+</ACTION>
+<ACTION type="DeleteShortcut" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<NAME>Verknüpfung</NAME>
+<USERTYPE>2</USERTYPE>
+<LOCATIONTYPE>2</LOCATIONTYPE>
+</DATA>
+</ACTION>
+<ACTION type="DeleteShortcut" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<NAME>Verknüpfung</NAME>
+<USERTYPE>2</USERTYPE>
+<LOCATIONTYPE>3</LOCATIONTYPE>
+</DATA>
+</ACTION>
+<ACTION type="CopyFileReplaceVars" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<SOURCE>C:\temp\test.txt</SOURCE>
+<DESTINATION>C:\temp\test1.txt</DESTINATION>
+</DATA>
+</ACTION>
+<ACTION type="CreateFile" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<FILENAME>C:\temp\test.txt</FILENAME>
+<ENCODING>0</ENCODING>
+<CONTENT>{Test}
+Das ist der Inhalt.</CONTENT>
+<OPTIONS>2</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="CreateFile" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<FILENAME>C:\temp\test.txt</FILENAME>
+<ENCODING>1</ENCODING>
+<CONTENT>{Test}
+Das ist der Inhalt.</CONTENT>
+<OPTIONS>2</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="DownloadFile" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<URL>www.heise.com</URL>
+<FILENAME>Dateiname.txt</FILENAME>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="Unzip" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<FILENAME>C:\temp\test.zip</FILENAME>
+<TARGET>C:\temp\test</TARGET>
+<OPTIONS>0</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="SetIniValue" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<INIFILE>C:\temp\test.ini</INIFILE>
+<SECTION>Abschnitt</SECTION>
+<INIVALUENAME>Schlüssel</INIVALUENAME>
+<VALUE>Daten</VALUE>
+</DATA>
+</ACTION>
+<ACTION type="CreateRegKey" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<REGISTRY>2147483649</REGISTRY>
+<REGKEY>Software\Google\Chrome\NativeMessagingHosts\com.microsoft.browsercore</REGKEY>
+</DATA>
+</ACTION>
+<ACTION type="DeleteRegKey" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<REGISTRY>2147483649</REGISTRY>
+<REGKEY>Software\Example\Cache\WindowsUpdate</REGKEY>
+</DATA>
+</ACTION>
+<ACTION type="SetRegValue" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<REGISTRY>2147483649</REGISTRY>
+<REGKEY>Software\IM Providers\MsTeams</REGKEY>
+<REGVALUENAME>UpAndRunning</REGVALUENAME>
+<VALUE>Daten</VALUE>
+<REGVALUETYPE>4</REGVALUETYPE>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="DeleteRegValue" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<REGISTRY>2147483649</REGISTRY>
+<REGKEY>Software\Google\Common\Rlz\Events\C</REGKEY>
+<REGVALUENAME>C1S</REGVALUENAME>
+</DATA>
+</ACTION>
+<ACTION type="CreateUser" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>\\{Client}</TARGET>
+<ACCOUNT>Account</ACCOUNT>
+<NAME>Vollständiger Name</NAME>
+<HOMEDIR>C:\Users\mustermann</HOMEDIR>
+<PASSWORD>aignjlnhiaghkanoaiecgbpohodeicmb</PASSWORD>
+<LOGONSCRIPT>C:\temp\Anmeldeskritpt.bat</LOGONSCRIPT>
+<COMMENT>Kommentar</COMMENT>
+<OPTIONS>19</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="CreateUser" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>example.local</TARGET>
+<ACCOUNT>Account</ACCOUNT>
+<NAME>Vollständiger Name</NAME>
+<HOMEDIR>C:\Users\mustermann</HOMEDIR>
+<PASSWORD>aignjlnhiaghkanoaiecgbpohodeicmb</PASSWORD>
+<LOGONSCRIPT>C:\temp\Anmeldeskritpt.bat</LOGONSCRIPT>
+<COMMENT>Kommentar</COMMENT>
+<OPTIONS>28</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="DeleteUser" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>\\{Client}</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<OPTIONS>7</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="DeleteUser" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>example.local</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<OPTIONS>2</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="CreateGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>\\{Client}</TARGET>
+<NAME>TestName</NAME>
+<COMMENT>TestKommentar</COMMENT>
+<OPTIONS>3</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="CreateGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>example.local</TARGET>
+<NAME>TestName</NAME>
+<COMMENT>TestKommentar</COMMENT>
+<OPTIONS>2</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="AddUserToGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>\\{CLIENT}</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<GROUP>TestGruppe</GROUP>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="AddUserToGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>EXAMPLE.LOCAL</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<GROUP>TestGruppe</GROUP>
+<OPTIONS>0</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="AddUserToGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>EXAMPLE.LOCAL</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<GROUP>Kein</GROUP>
+<OPTIONS>0</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="RemoveUserFromGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>\\{CLIENT}</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<GROUP>Administratoren</GROUP>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="RemoveUserFromGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>EXAMPLE.LOCAL</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<GROUP>Administratoren</GROUP>
+<OPTIONS>0</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="RemoveUserFromGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>EXAMPLE.LOCAL</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<GROUP>Kein</GROUP>
+<OPTIONS>0</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="RemoveUserFromGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>\\{CLIENT}</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<GROUP>Agentbenutzer</GROUP>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="RemoveUserFromGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>\\{CLIENT}</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<GROUP>Benutzer</GROUP>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="RemoveUserFromGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>\\{CLIENT}</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<GROUP>Benutzermodus-Hardwareoperatoren</GROUP>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="RemoveUserFromGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>\\{CLIENT}</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<GROUP>Distributed COM-Benutzer</GROUP>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="RemoveUserFromGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>\\{CLIENT}</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<GROUP>Ereignisprotokollleser</GROUP>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="RemoveUserFromGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>\\{CLIENT}</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<GROUP>Gäste</GROUP>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="RemoveUserFromGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>\\{CLIENT}</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<GROUP>Gerätebesitzer</GROUP>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="RemoveUserFromGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>\\{CLIENT}</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<GROUP>Hauptbenutzer</GROUP>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="RemoveUserFromGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>\\{CLIENT}</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<GROUP>Hyper-V-Administratoren</GROUP>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="RemoveUserFromGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>\\{CLIENT}</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<GROUP>IIS_IUSRS</GROUP>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="RemoveUserFromGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>\\{CLIENT}</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<GROUP>Kryptografie-Operatoren</GROUP>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="RemoveUserFromGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>\\{CLIENT}</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<GROUP>Leistungsprotokollbenutzer</GROUP>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="RemoveUserFromGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>\\{CLIENT}</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<GROUP>Netzwerkkonfigurations-Operatoren</GROUP>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="RemoveUserFromGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>\\{CLIENT}</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<GROUP>OpenSSH-Benutzer</GROUP>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="RemoveUserFromGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>\\{CLIENT}</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<GROUP>Remotedesktopbenutzer</GROUP>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="RemoveUserFromGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>\\{CLIENT}</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<GROUP>Remoteverwaltungsbenutzer</GROUP>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="RemoveUserFromGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>\\{CLIENT}</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<GROUP>Replikations-Operator</GROUP>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="RemoveUserFromGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>\\{CLIENT}</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<GROUP>Sicherungs-Operatoren</GROUP>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="RemoveUserFromGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>\\{CLIENT}</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<GROUP>System Managed Accounts Group</GROUP>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="RemoveUserFromGroup" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TARGET>\\{CLIENT}</TARGET>
+<ACCOUNT>Mustermann</ACCOUNT>
+<GROUP>Zugriffssteuerungs-Unterstützungsoperatoren</GROUP>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="CreateShare" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<NAME>TestFreigabe</NAME>
+<PATH>C:\temp\TestFreigabe</PATH>
+<COMMENT>Kommentar</COMMENT>
+<MAXUSERS>0</MAXUSERS>
+</DATA>
+</ACTION>
+<ACTION type="CreateShare" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<NAME>TestFreigabe</NAME>
+<PATH>C:\temp\TestFreigabe</PATH>
+<COMMENT>Kommentar</COMMENT>
+<MAXUSERS>10</MAXUSERS>
+</DATA>
+</ACTION>
+<ACTION type="RemoveShare" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<NAME>\\TestClient\TestFreigabe$</NAME>
+</DATA>
+</ACTION>
+<ACTION type="MountShare" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<SERVER>TestServer</SERVER>
+<NAME>TestFreigabe</NAME>
+<DRIVE>77</DRIVE>
+<ACCOUNT>1#00#10#Mustermann32#ebeiicebbnheocbcfhbjgkhfhkbpnmfh</ACCOUNT>
+<OPTIONS>3</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="MountShare" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<SERVER>TestServer</SERVER>
+<NAME>TestFreigabe</NAME>
+<DRIVE>66</DRIVE>
+<ACCOUNT>1#00#10#Mustermann32#ebeiicebbnheocbcfhbjgkhfhkbpnmfh</ACCOUNT>
+<OPTIONS>3</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="MountShare" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<SERVER>TestServer</SERVER>
+<NAME>TestFreigabe</NAME>
+<DRIVE>65</DRIVE>
+<ACCOUNT>1#00#10#Mustermann32#ebeiicebbnheocbcfhbjgkhfhkbpnmfh</ACCOUNT>
+<OPTIONS>3</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="MountShare" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<SERVER>TestServer</SERVER>
+<NAME>TestFreigabe</NAME>
+<DRIVE>0</DRIVE>
+<ACCOUNT>1#00#10#Mustermann32#ebeiicebbnheocbcfhbjgkhfhkbpnmfh</ACCOUNT>
+<OPTIONS>3</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="StartService" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TYPE>48</TYPE>
+<SERVICENAME>TestDienst</SERVICENAME>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="StopService" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TYPE>49</TYPE>
+<SERVICENAME>TestDienst</SERVICENAME>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="DeleteService" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TYPE>50</TYPE>
+<SERVICENAME>TestDienst</SERVICENAME>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="LaunchProcess" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<COMMAND>powershell.exe</COMMAND>
+<PARAM>-ExecutionPolicy Bypass -NoProfile -NonInteractive -WindowStyle Hidden -File &quot;C:\temp\mein_skript.ps1&quot;</PARAM>
+<RETURNCODES>0</RETURNCODES>
+<VARNAME>ExitCode</VARNAME>
+<PIDVARNAME></PIDVARNAME>
+<OPTIONS>1</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="LaunchProcess" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<COMMAND>powershell.exe</COMMAND>
+<PARAM>-ExecutionPolicy Bypass -NoProfile -NonInteractive -WindowStyle Hidden -File &quot;C:\temp\mein_skript.ps1&quot;</PARAM>
+<RETURNCODES>0</RETURNCODES>
+<VARNAME>ExitCode</VARNAME>
+<PIDVARNAME></PIDVARNAME>
+<OPTIONS>5</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="LaunchProcess" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<COMMAND>powershell.exe</COMMAND>
+<PARAM>-ExecutionPolicy Bypass -NoProfile -NonInteractive -WindowStyle Hidden -File &quot;C:\temp\mein_skript.ps1&quot;</PARAM>
+<RETURNCODES>0</RETURNCODES>
+<VARNAME>ExitCode</VARNAME>
+<PIDVARNAME></PIDVARNAME>
+<OPTIONS>3</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="LaunchProcess" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<COMMAND>powershell.exe</COMMAND>
+<PARAM>-ExecutionPolicy Bypass -NoProfile -NonInteractive -WindowStyle Hidden -File &quot;C:\temp\mein_skript.ps1&quot;</PARAM>
+<RETURNCODES>0</RETURNCODES>
+<VARNAME>ExitCode</VARNAME>
+<PIDVARNAME>ProzessIDVariable</PIDVARNAME>
+<OPTIONS>2</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="TerminateProcess" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<NAME>TestProzess</NAME>
+<OPTIONS>1</OPTIONS>
+<RETURNCODE>0</RETURNCODE>
+</DATA>
+</ACTION>
+<ACTION type="RunEmbeddedCmd" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<SCRIPT>/c &quot;C:\temp\mein_skript.bat&quot;</SCRIPT>
+<RETURNCODES>0</RETURNCODES>
+<VARNAME>ExitCode</VARNAME>
+<OPTIONS>1</OPTIONS>
+<HIDDENEXECUTION>1</HIDDENEXECUTION>
+</DATA>
+</ACTION>
+<ACTION type="RunEmbeddedScript" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<SCRIPTLANGUAGE>VBScript</SCRIPTLANGUAGE>
+<RETURNCODES>0</RETURNCODES>
+<VARNAME></VARNAME>
+<SCRIPT>Dim fso, pfad
+pfad = &quot;C:\temp\TestOrdner&quot;
+
+Set fso = CreateObject(&quot;Scripting.FileSystemObject&quot;)
+If Not fso.FolderExists(pfad) Then
+    fso.CreateFolder(pfad)
+End If
+
+&apos; Beispiel für Prüfung einer baramundi-Variable
+If &quot;@RegExist@&quot; = &quot;True&quot; Then
+    MsgBox &quot;Eintrag existiert!&quot;
+End If
+</SCRIPT>
+<HIDDENEXECUTION>1</HIDDENEXECUTION>
+</DATA>
+</ACTION>
+<ACTION type="RunEmbeddedScript" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<SCRIPTLANGUAGE>VBScript (WSH)</SCRIPTLANGUAGE>
+<RETURNCODES>0</RETURNCODES>
+<VARNAME></VARNAME>
+<SCRIPT>Dim wshShell, fso
+Set wshShell = CreateObject(&quot;WScript.Shell&quot;)
+Set fso = CreateObject(&quot;Scripting.FileSystemObject&quot;)
+
+If fso.FileExists(&quot;C:\temp\test.xml&quot;) Then
+    &apos; Rückgabewert 0 (Erfolg) an baramundi melden
+    WScript.Quit(0)
+Else
+    &apos; Rückgabewert 1 (Fehler) an baramundi melden
+    WScript.Quit(1)
+End If
+</SCRIPT>
+<HIDDENEXECUTION>1</HIDDENEXECUTION>
+</DATA>
+</ACTION>
+<ACTION type="RunEmbeddedScript" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<SCRIPTLANGUAGE>PowerShell</SCRIPTLANGUAGE>
+<RETURNCODES>0</RETURNCODES>
+<VARNAME>ExitCode</VARNAME>
+<SCRIPT>$Pfad = &quot;C:\temp\TestOrdner&quot;
+
+# Ordner anlegen, falls nicht vorhanden
+if (-not (Test-Path -Path $Pfad)) {
+    New-Item -Path $Pfad -ItemType Directory -Force | Out-Null
+}
+
+# baramundi-Variable prüfen und Exit-Code setzen
+if (&quot;@RegExist@&quot; -eq &quot;True&quot;) {
+    exit 0
+} else {
+    exit 1
+}
+</SCRIPT>
+<HIDDENEXECUTION>1</HIDDENEXECUTION>
+</DATA>
+</ACTION>
+<ACTION type="RunEmbeddedScript" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<SCRIPTLANGUAGE>PowerShell Core</SCRIPTLANGUAGE>
+<RETURNCODES>0</RETURNCODES>
+<VARNAME>ExitCode</VARNAME>
+<SCRIPT># Moderner PowerShell 7+ Syntax-Check mit ternärem Operator
+$Status = (&quot;@RegExist@&quot; -eq &quot;True&quot;) ? &quot;Gefunden&quot; : &quot;Fehlt&quot;
+
+# In eine Logdatei schreiben (Standard-Encoding ist hier automatisch UTF-8 ohne BOM)
+&quot;Status am $(Get-Date): $Status&quot; | Out-File -FilePath &quot;C:\temp\log.txt&quot; -Append
+
+exit 0
+</SCRIPT>
+<HIDDENEXECUTION>1</HIDDENEXECUTION>
+</DATA>
+</ACTION>
+<ACTION type="RunEmbeddedScript" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<SCRIPTLANGUAGE>JScript</SCRIPTLANGUAGE>
+<RETURNCODES>0</RETURNCODES>
+<VARNAME></VARNAME>
+<SCRIPT>var fso = new ActiveXObject(&quot;Scripting.FileSystemObject&quot;);
+var pfad = &quot;C:\\temp\\JScriptTest&quot;;
+
+if (!fso.FolderExists(pfad)) {
+    fso.CreateFolder(pfad);
+}
+
+var regWert = &quot;@RegExist@&quot;;
+if (regWert == &quot;True&quot;) {
+    // Aktion ausführen
+}
+</SCRIPT>
+<HIDDENEXECUTION>1</HIDDENEXECUTION>
+</DATA>
+</ACTION>
+<ACTION type="RunEmbeddedScript" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<SCRIPTLANGUAGE>JScript (WSH)</SCRIPTLANGUAGE>
+<RETURNCODES>0</RETURNCODES>
+<VARNAME></VARNAME>
+<SCRIPT>var fso = new ActiveXObject(&quot;Scripting.FileSystemObject&quot;);
+var shell = new ActiveXObject(&quot;WScript.Shell&quot;);
+
+if (fso.FileExists(&quot;C:\\temp\\test.xml&quot;)) {
+    WScript.Quit(0);
+} else {
+    WScript.Quit(1);
+}
+</SCRIPT>
+<HIDDENEXECUTION>1</HIDDENEXECUTION>
+</DATA>
+</ACTION>
+<ACTION type="RunEmbeddedScript" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<SCRIPTLANGUAGE>PowerShell</SCRIPTLANGUAGE>
+<RETURNCODES>0</RETURNCODES>
+<VARNAME></VARNAME>
+<SCRIPT>{ExitCode}</SCRIPT>
+<HIDDENEXECUTION>1</HIDDENEXECUTION>
+</DATA>
+</ACTION>
+<ACTION type="Wait" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TYPE>Duration</TYPE>
+<Properties><PropertyEntry><Param>Duration</Param><Value>15</Value></PropertyEntry></Properties></DATA>
+</ACTION>
+<ACTION type="Wait" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<TYPE>ProcessTermination</TYPE>
+<Properties><PropertyEntry><Param>Duration</Param><Value>15</Value></PropertyEntry><PropertyEntry><Param>Process</Param><Value>TestProzess</Value></PropertyEntry><PropertyEntry><Param>Timeout</Param><Value>120</Value></PropertyEntry></Properties></DATA>
+</ACTION>
+<ACTION type="RegisterComponent" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<NAME unregister="true">C:\Test\Komonente.dll</NAME></DATA>
+</ACTION>
+<ACTION type="SetDisplayMode" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<XRESOLUTION>1024</XRESOLUTION>
+<YRESOLUTION>768</YRESOLUTION>
+<COLORDEPTH>16</COLORDEPTH>
+<REFRESHRATE>70</REFRESHRATE>
+</DATA>
+</ACTION>
+<ACTION type="SetDisplayMode" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<XRESOLUTION>1600</XRESOLUTION>
+<YRESOLUTION>1200</YRESOLUTION>
+<COLORDEPTH>16</COLORDEPTH>
+<REFRESHRATE>70</REFRESHRATE>
+</DATA>
+</ACTION>
+<ACTION type="SetDisplayMode" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<XRESOLUTION>1400</XRESOLUTION>
+<YRESOLUTION>1050</YRESOLUTION>
+<COLORDEPTH>16</COLORDEPTH>
+<REFRESHRATE>70</REFRESHRATE>
+</DATA>
+</ACTION>
+<ACTION type="SetDisplayMode" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<XRESOLUTION>1152</XRESOLUTION>
+<YRESOLUTION>864</YRESOLUTION>
+<COLORDEPTH>16</COLORDEPTH>
+<REFRESHRATE>70</REFRESHRATE>
+</DATA>
+</ACTION>
+<ACTION type="SetDisplayMode" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<XRESOLUTION>1024</XRESOLUTION>
+<YRESOLUTION>768</YRESOLUTION>
+<COLORDEPTH>16</COLORDEPTH>
+<REFRESHRATE>70</REFRESHRATE>
+</DATA>
+</ACTION>
+<ACTION type="SetDisplayMode" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<XRESOLUTION>800</XRESOLUTION>
+<YRESOLUTION>600</YRESOLUTION>
+<COLORDEPTH>16</COLORDEPTH>
+<REFRESHRATE>70</REFRESHRATE>
+</DATA>
+</ACTION>
+<ACTION type="SetDisplayMode" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<XRESOLUTION>640</XRESOLUTION>
+<YRESOLUTION>480</YRESOLUTION>
+<COLORDEPTH>16</COLORDEPTH>
+<REFRESHRATE>70</REFRESHRATE>
+</DATA>
+</ACTION>
+<ACTION type="SetDisplayMode" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<XRESOLUTION>640</XRESOLUTION>
+<YRESOLUTION>480</YRESOLUTION>
+<COLORDEPTH>8</COLORDEPTH>
+<REFRESHRATE>70</REFRESHRATE>
+</DATA>
+</ACTION>
+<ACTION type="SetDisplayMode" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<XRESOLUTION>640</XRESOLUTION>
+<YRESOLUTION>480</YRESOLUTION>
+<COLORDEPTH>24</COLORDEPTH>
+<REFRESHRATE>60</REFRESHRATE>
+</DATA>
+</ACTION>
+<ACTION type="SetX64Mode" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<MODE>1</MODE>
+</DATA>
+</ACTION>
+<ACTION type="SetX64Mode" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<MODE>0</MODE>
+</DATA>
+</ACTION>
+<ACTION type="Acl" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<OBJECT>C:\temp\test.reg</OBJECT>
+<OBJECTTYPE>1</OBJECTTYPE>
+<ACTIONTYPE>1</ACTIONTYPE>
+<Properties><PropertyEntry><Param>ChangeRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>FullRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>ReadExecuteRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>ReadRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>Trustee</Param><Value>TestUser</Value></PropertyEntry><PropertyEntry><Param>TrusteeSID</Param><Value>S-1-5-21-1111111111-2222222222-3333333333-1000</Value></PropertyEntry><PropertyEntry><Param>WriteRight</Param><Value>1</Value></PropertyEntry></Properties>
+</DATA>
+</ACTION>
+<ACTION type="Acl" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<OBJECT>C:\temp\test.reg</OBJECT>
+<OBJECTTYPE>1</OBJECTTYPE>
+<ACTIONTYPE>1</ACTIONTYPE>
+<Properties><PropertyEntry><Param>ChangeRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>FullRight</Param><Value>0</Value></PropertyEntry><PropertyEntry><Param>ReadExecuteRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>ReadRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>Trustee</Param><Value>TestUser</Value></PropertyEntry><PropertyEntry><Param>TrusteeSID</Param><Value>S-1-5-21-1111111111-2222222222-3333333333-1000</Value></PropertyEntry><PropertyEntry><Param>WriteRight</Param><Value>1</Value></PropertyEntry></Properties>
+</DATA>
+</ACTION>
+<ACTION type="Acl" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<OBJECT>C:\temp</OBJECT>
+<OBJECTTYPE>2</OBJECTTYPE>
+<ACTIONTYPE>1</ACTIONTYPE>
+<Properties><PropertyEntry><Param>ChangeRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>FullRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>ListFolderRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>ReadExecuteRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>ReadRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>RecursiveDirectories</Param><Value>0</Value></PropertyEntry><PropertyEntry><Param>RecursiveFiles</Param><Value>0</Value></PropertyEntry><PropertyEntry><Param>Trustee</Param><Value>TestUser</Value></PropertyEntry><PropertyEntry><Param>TrusteeSID</Param><Value>S-1-5-21-1111111111-2222222222-3333333333-1000</Value></PropertyEntry><PropertyEntry><Param>WriteRight</Param><Value>1</Value></PropertyEntry></Properties>
+</DATA>
+</ACTION>
+<ACTION type="Acl" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<OBJECT>C:\temp</OBJECT>
+<OBJECTTYPE>2</OBJECTTYPE>
+<ACTIONTYPE>1</ACTIONTYPE>
+<Properties><PropertyEntry><Param>ChangeRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>FullRight</Param><Value>0</Value></PropertyEntry><PropertyEntry><Param>ListFolderRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>ReadExecuteRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>ReadRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>RecursiveDirectories</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>RecursiveFiles</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>Trustee</Param><Value>TestUser</Value></PropertyEntry><PropertyEntry><Param>TrusteeSID</Param><Value>S-1-5-21-1111111111-2222222222-3333333333-1000</Value></PropertyEntry><PropertyEntry><Param>WriteRight</Param><Value>1</Value></PropertyEntry></Properties>
+</DATA>
+</ACTION>
+<ACTION type="Acl" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<OBJECT>HKEY_CURRENT_USER\Software\Mozilla\NativeMessagingHosts\com.example.nativemessaging</OBJECT>
+<OBJECTTYPE>3</OBJECTTYPE>
+<ACTIONTYPE>1</ACTIONTYPE>
+<Properties><PropertyEntry><Param>FullRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>ReadRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>RecursiveDirectories</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>Trustee</Param><Value>TestUser</Value></PropertyEntry><PropertyEntry><Param>TrusteeSID</Param><Value>S-1-5-21-1111111111-2222222222-3333333333-1000</Value></PropertyEntry></Properties>
+</DATA>
+</ACTION>
+<ACTION type="Acl" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<OBJECT>TestPrinter</OBJECT>
+<OBJECTTYPE>4</OBJECTTYPE>
+<ACTIONTYPE>1</ACTIONTYPE>
+<Properties><PropertyEntry><Param>FullRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>ManageDocumentsRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>ManagePrinterRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>PrintRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>Trustee</Param><Value>TestUser</Value></PropertyEntry><PropertyEntry><Param>TrusteeSID</Param><Value>S-1-5-21-1111111111-2222222222-3333333333-1000</Value></PropertyEntry></Properties>
+</DATA>
+</ACTION>
+<ACTION type="Acl" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<OBJECT>C:\temp\test.reg</OBJECT>
+<OBJECTTYPE>1</OBJECTTYPE>
+<ACTIONTYPE>2</ACTIONTYPE>
+<Properties><PropertyEntry><Param>ChangeRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>FullRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>ReadExecuteRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>ReadRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>Trustee</Param><Value>TestUser</Value></PropertyEntry><PropertyEntry><Param>TrusteeSID</Param><Value>S-1-5-21-1111111111-2222222222-3333333333-1000</Value></PropertyEntry><PropertyEntry><Param>WriteRight</Param><Value>1</Value></PropertyEntry></Properties>
+</DATA>
+</ACTION>
+<ACTION type="Acl" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<OBJECT>C:\temp\test.reg</OBJECT>
+<OBJECTTYPE>1</OBJECTTYPE>
+<ACTIONTYPE>3</ACTIONTYPE>
+<Properties><PropertyEntry><Param>ChangeRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>FullRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>ReadExecuteRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>ReadRight</Param><Value>1</Value></PropertyEntry><PropertyEntry><Param>Trustee</Param><Value>TestUser</Value></PropertyEntry><PropertyEntry><Param>TrusteeSID</Param><Value>S-1-5-21-1111111111-2222222222-3333333333-1000</Value></PropertyEntry><PropertyEntry><Param>WriteRight</Param><Value>1</Value></PropertyEntry></Properties>
+</DATA>
+</ACTION>
+<ACTION type="Acl" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<OBJECT>C:\temp\test.reg</OBJECT>
+<OBJECTTYPE>1</OBJECTTYPE>
+<ACTIONTYPE>4</ACTIONTYPE>
+<Properties><PropertyEntry><Param>Trustee</Param><Value>TestUser</Value></PropertyEntry><PropertyEntry><Param>TrusteeSID</Param><Value>S-1-5-21-1111111111-2222222222-3333333333-1000</Value></PropertyEntry></Properties>
+</DATA>
+</ACTION>
+<ACTION type="KeyboardMouseLock" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<KEYBOARDMOUSELOCK>true</KEYBOARDMOUSELOCK></DATA>
+</ACTION>
+<ACTION type="KeyboardMouseLock" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<KEYBOARDMOUSELOCK>false</KEYBOARDMOUSELOCK></DATA>
+</ACTION>
+<ACTION type="Comment" level="0" breakpoint="0" ignore_error="0" comment="1" is_included="0" logging_enabled="1">
+<DATA>
+<VALUE>Das ist ein Kommentar</VALUE>
+</DATA>
+</ACTION>
+<ACTION type="Label" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<NAME>TestSprungmarke</NAME>
+</DATA>
+</ACTION>
+<ACTION type="GotoLabel" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<NAME>TestSprungmarke</NAME>
+</DATA>
+</ACTION>
+<ACTION type="Subroutine" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<NAME>DasIstEineUnterroutineName</NAME>
+</DATA>
+</ACTION>
+<ACTION type="CallSubroutine" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<NAME>DasIstEineUnterroutineName</NAME>
+</DATA>
+</ACTION>
+<ACTION type="Conditional" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+</DATA>
+<CONDITION op1="{ExitCode}" op="=" op2="0" options="1"/>
+</ACTION>
+<ACTION type="Conditional" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+</DATA>
+<CONDITION op1="{ExitCode}" op="&lt;&gt;" op2="0" options="1"/>
+</ACTION>
+<ACTION type="Conditional" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+</DATA>
+<CONDITION op1="{ExitCode}" op="&gt;" op2="0" options="1"/>
+</ACTION>
+<ACTION type="Conditional" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+</DATA>
+<CONDITION op1="{ExitCode}" op="&lt;" op2="0" options="1"/>
+</ACTION>
+<ACTION type="Conditional" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+</DATA>
+<CONDITION op1="{ExitCode}" op="&gt;=" op2="0" options="1"/>
+</ACTION>
+<ACTION type="Conditional" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+</DATA>
+<CONDITION op1="{ExitCode}" op="&lt;=" op2="0" options="1"/>
+</ACTION>
+<ACTION type="Conditional" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+</DATA>
+<CONDITION op1="{ExitCode}" op="STARTSWITH" op2="0" options="1"/>
+</ACTION>
+<ACTION type="Conditional" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+</DATA>
+<CONDITION op1="{ExitCode}" op="ENDSWITH" op2="0" options="1"/>
+</ACTION>
+<ACTION type="Conditional" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+</DATA>
+<CONDITION op1="{ExitCode}" op="CONTAINS" op2="0" options="1"/>
+</ACTION>
+<ACTION type="Conditional" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+</DATA>
+<CONDITION op1="{ExitCode}" op="MATCHES" op2="0" options="1"/>
+</ACTION>
+<ACTION type="Conditional" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+</DATA>
+<CONDITION op1="{ExitCode}" op="DOESNOTMATCH" op2="0" options="1"/>
+</ACTION>
+<ACTION type="Conditional" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+</DATA>
+<CONDITION op1="{ExitCode}" op="DOESNOTMATCH" op2="0" options="3"/>
+</ACTION>
+<ACTION type="EndBDS" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<RETURNMESSAGE>Das ist der Rückgabetxt</RETURNMESSAGE>
+<RETURNMODESTR>0</RETURNMODESTR>
+<RETURNCODESTR></RETURNCODESTR>
+</DATA>
+</ACTION>
+<ACTION type="EndBDS" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<RETURNMESSAGE>Das ist der Rückgabetxt</RETURNMESSAGE>
+<RETURNMODESTR>1</RETURNMODESTR>
+<RETURNCODESTR></RETURNCODESTR>
+</DATA>
+</ACTION>
+<ACTION type="EndBDS" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<RETURNMESSAGE>Das ist der Rückgabetxt</RETURNMESSAGE>
+<RETURNMODESTR>2</RETURNMODESTR>
+<RETURNCODESTR>0</RETURNCODESTR>
+</DATA>
+</ACTION>
+</ACTIONS>
+</baramundiDeployScript>

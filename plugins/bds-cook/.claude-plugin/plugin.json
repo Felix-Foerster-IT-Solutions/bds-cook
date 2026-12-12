@@ -1,0 +1,19 @@
+{
+  "name": "bds-cook",
+  "displayName": "bDS-Cook",
+  "version": "1.0.0",
+  "description": "Unofficial community skills to create, review and modify baramundi Deploy Scripts (.bds) for Automation Studio 2026 R1.",
+  "author": {
+    "name": "Felix Förster // IT Solutions",
+    "url": "https://github.com/Felix-Foerster-IT-Solutions"
+  },
+  "homepage": "https://github.com/Felix-Foerster-IT-Solutions/bds-cook",
+  "repository": "https://github.com/Felix-Foerster-IT-Solutions/bds-cook",
+  "keywords": [
+    "it-administration",
+    "scripting",
+    "baramundi",
+    "automation-studio"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,65 @@
+bds-plan 1
+# Recipe: Install an MSI package silently; skips if already installed, 3010 = restart pending
+# Use:    bds_tool.py new Name.bdsplan --recipe msi-install --title "..." --description "..." --set "Name=value" ...
+# Values: App Name = display name as listed under installed apps. * and ? are allowed: the
+#           lookup then answers FOUND as soon as one product matches
+#         Msi File = full path, e.g. {DIP}\Vendor\App\setup.msi
+#         Log Name = file name of the msiexec log, without extension
+# Exits:  success "already installed" | error "msiexec failed" | error "not listed afterwards" |
+#         success "restart required" | success
+# Add properties or a transform to MsiOptions (TRANSFORMS="..." ALLUSERS=1).
+# The lookup is the subroutine FindApp: installed software is listed per view. Without x64 mode
+# bDS sees only 32-bit products, in x64 mode only 64-bit products (test 4.1), so it looks in both.
+# {AppView} tells where the product was found (x86 or x64).
+#@body
+Comment === SETUP === parameters and variables
+SetVar AppName = [[App Name]]
+SetVar MsiFile = [[Msi File]]
+SetVar MsiOptions = /qn /norestart
+SetVar MsiLog = {%TEMP%}\[[Log Name]].log
+Comment === CHECK === preconditions, exit early if there is nothing to do
+CallSubroutine FindApp
+Conditional {App} = FOUND
+    EndBDS
+      RETURNMESSAGE: {AppName} is already installed, nothing to do
+      RETURNMODESTR: success
+Comment === RUN === install, uninstall or configure
+LaunchProcess
+  COMMAND: msiexec.exe
+  PARAM: /i "{MsiFile}" {MsiOptions} /l*v "{MsiLog}"
+  RETURNCODES: 0;3010;1641
+  VARNAME: ExitCode
+  ignore_error: 1
+Conditional {BDScript.LastResult} = FAILED
+    EndBDS
+      RETURNMESSAGE: Installation of {AppName} failed: msiexec exit code {ExitCode}, log: {MsiLog}
+      RETURNMODESTR: error
+Comment === VERIFY === confirm the result
+CallSubroutine FindApp
+Conditional {App} <> FOUND
+    EndBDS
+      RETURNMESSAGE: msiexec reported success (exit code {ExitCode}), but {AppName} is not listed as installed
+      RETURNMODESTR: error
+Comment === CLEANUP === remove temporary files, reset modes
+Comment === EXIT === result messages and fallback
+Conditional {ExitCode} = 3010
+    EndBDS
+      RETURNMESSAGE: {AppName}: done, restart required (exit code 3010)
+      RETURNMODESTR: success
+EndBDS
+  RETURNMESSAGE: {AppName} installed
+  RETURNMODESTR: success
+Subroutine FindApp
+    SetVar AppView = x86
+    EvalVar
+      VARNAME: App
+      SOURCE: InstalledSoftwareInfo
+      Name: {AppName}
+    Conditional {App} <> FOUND
+        SetVar AppView = x64
+        SetX64Mode on
+        EvalVar
+          VARNAME: App
+          SOURCE: InstalledSoftwareInfo
+          Name: {AppName}
+        SetX64Mode off

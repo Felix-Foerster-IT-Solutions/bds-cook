@@ -1,0 +1,40 @@
+name: Wrong value or behaviour
+description: A building block behaves differently than the references say
+labels: ["reference"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Please remove internal paths, server names, accounts and passwords from everything you attach.
+  - type: input
+    id: version
+    attributes:
+      label: Automation Studio version
+      placeholder: 2026 R1
+    validations:
+      required: true
+  - type: input
+    id: block
+    attributes:
+      label: Building block
+      placeholder: e.g. CopyFiles ("Datei(en) kopieren")
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What the skill or the references say
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened in the Studio
+      description: Job log lines, result file or a screenshot of the dialog.
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Small .bds that shows it
+      description: Create the action once in the Studio, save, and attach the file (or paste the ACTION element).

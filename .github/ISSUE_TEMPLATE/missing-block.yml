@@ -1,0 +1,27 @@
+name: Missing building block or option
+description: The skill does not know a building block, an option or a variable
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please remove internal paths, server names, accounts and passwords from everything you attach.
+  - type: input
+    id: version
+    attributes:
+      label: Automation Studio version
+      placeholder: 2026 R1
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What is missing
+      description: Name as shown in the Studio, and what you want to use it for.
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Studio export
+      description: Create the action once with typical values, save the script, attach it.

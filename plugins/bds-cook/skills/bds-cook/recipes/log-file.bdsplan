@@ -1,0 +1,30 @@
+bds-plan 1
+# Recipe: Write lines to a log file of your own from anywhere in the script (subroutine)
+# Use:    bds_tool.py new Name.bdsplan --recipe log-file --title "..." --description "..." --set "Name=value" ...
+# Values: Log Name = file name of the log, without extension
+#         First Message = text of the first log line
+# Exits:  success
+# Before every call set LogLine, then call WriteLog. Each call appends one line.
+# bDS has no confirmed variable for date and time, so the lines carry the client name only.
+# Never put a password or key into LogLine.
+#@body
+Comment === SETUP === parameters and variables
+SetVar LogFile = {%TEMP%}\[[Log Name]].log
+Comment === CHECK === preconditions, exit early if there is nothing to do
+Comment === RUN === install, uninstall or configure
+SetVar LogLine = [[First Message]]
+CallSubroutine WriteLog
+Comment === VERIFY === confirm the result
+Comment === CLEANUP === remove temporary files, reset modes
+Comment === EXIT === result messages and fallback
+EndBDS
+  RETURNMESSAGE: Done, log: {LogFile}
+  RETURNMODESTR: success
+Subroutine WriteLog
+    CreateFile
+      FILENAME: {LogFile}
+      ENCODING: ansi
+      CONTENT:
+        | {Client}: {LogLine}
+        |
+      OPTIONS: append

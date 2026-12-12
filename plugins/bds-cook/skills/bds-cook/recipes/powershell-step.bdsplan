@@ -1,0 +1,43 @@
+bds-plan 1
+# Recipe: Run a PowerShell script from the standard template and return one line of text as job message
+# Use:    bds_tool.py new Name.bdsplan --recipe powershell-step --title "..." --description "..." --set "Name=value" ...
+# Values: PowerShell File = the .ps1 next to the plan. Create it first:
+#           bds_tool.py new Step.ps1 --title "..." --description "..." --why "..." --var resultFile=ResultFile
+#         and write the code into its "Script Area". It hands its result back with
+#           [IO.File]::WriteAllText($resultFile, $text, [Text.Encoding]::Default)
+#         Log Name = base name of the result file in %TEMP%
+# Exits:  error "PowerShell failed" | error "no result" | success with the result line
+# Exit codes of the script: 0 = success, 2 to 98 = results you define (add them to RETURNCODES
+# and to the header with --exit), 99 = unhandled error (trap), 1 = PowerShell could not run it.
+#@body
+Comment === SETUP === parameters and variables
+SetVar ResultFile = {%TEMP%}\[[Log Name]]-result.txt
+Comment === CHECK === preconditions, exit early if there is nothing to do
+Comment === RUN === install, uninstall or configure
+DeleteFiles {ResultFile}
+RunEmbeddedScript
+  SCRIPTLANGUAGE: PowerShell
+  RETURNCODES: 0
+  VARNAME: ExitCode
+  ignore_error: 1
+  SCRIPT:< [[PowerShell File]]
+Conditional {BDScript.LastResult} = FAILED
+    EndBDS
+      RETURNMESSAGE: The PowerShell step failed with exit code {ExitCode} (99 = unhandled error, see its log under ProgramData\baramundi\Logs)
+      RETURNMODESTR: error
+Comment === VERIFY === confirm the result
+EvalVar
+  VARNAME: Result
+  SOURCE: TextFile
+  Index:
+  Name: {ResultFile}
+Conditional {Result} = NOTFOUND
+    EndBDS
+      RETURNMESSAGE: The PowerShell step ended with exit code {ExitCode} but wrote no result file
+      RETURNMODESTR: error
+Comment === CLEANUP === remove temporary files, reset modes
+DeleteFiles {ResultFile}
+Comment === EXIT === result messages and fallback
+EndBDS
+  RETURNMESSAGE: {Result}
+  RETURNMODESTR: success

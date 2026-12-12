@@ -1,0 +1,72 @@
+bds-plan 1
+# Recipe: Uninstall a non-MSI product with its own uninstall command; skips if not installed
+# Use:    bds_tool.py new Name.bdsplan --recipe uninstall --title "..." --description "..." --set "Name=value" ...
+# Values: App Name = exact display name as listed under installed apps (no wildcards: with
+#           them the uninstall string is per item, {App.1.UninstallString})
+#         Silent Options = silent parameters of the vendor's uninstaller, e.g. /S
+#         Success Codes = exit codes that count as success, e.g. 0
+# Exits:  success "not installed" | error "MSI product" | error "uninstaller failed" |
+#         error "still listed" | success
+# The uninstall command comes from {App.UninstallString}. For MSI products that string starts with
+# MsiExec and often carries /I: never add /qn to it, use the recipe msi-uninstall instead.
+# Some uninstallers start a second process and return at once: then add a Wait (ProcessTermination)
+# before VERIFY.
+# The uninstaller runs in the view the product was found in: a 64-bit product in x64 mode, so that
+# %windir%\system32 and %ProgramFiles% in its uninstall string mean the 64-bit folders.
+# The lookup is the subroutine FindApp: installed software is listed per view. Without x64 mode
+# bDS sees only 32-bit products, in x64 mode only 64-bit products (test 4.1), so it looks in both.
+# {AppView} tells where the product was found (x86 or x64).
+#@body
+Comment === SETUP === parameters and variables
+SetVar AppName = [[App Name]]
+SetVar SilentOptions = [[Silent Options]]
+Comment === CHECK === preconditions, exit early if there is nothing to do
+CallSubroutine FindApp
+Conditional {App} <> FOUND
+    EndBDS
+      RETURNMESSAGE: {AppName} is not installed, nothing to do
+      RETURNMODESTR: success
+Conditional {App.UninstallString} STARTSWITH MsiExec
+    options: 0
+    EndBDS
+      RETURNMESSAGE: {AppName} is an MSI product: uninstall it by product code (msiexec /x), not with its uninstall string
+      RETURNMODESTR: error
+Comment === RUN === install, uninstall or configure
+Conditional {AppView} = x64
+    SetX64Mode on
+LaunchProcess
+  COMMAND: cmd.exe
+  PARAM: /c "{App.UninstallString} {SilentOptions}"
+  RETURNCODES: [[Success Codes]]
+  VARNAME: ExitCode
+  ignore_error: 1
+Conditional {BDScript.LastResult} = FAILED
+    EndBDS
+      RETURNMESSAGE: Uninstall of {AppName} failed: exit code {ExitCode}
+      RETURNMODESTR: error
+SetX64Mode off
+Comment === VERIFY === confirm the result
+CallSubroutine FindApp
+Conditional {App} = FOUND
+    EndBDS
+      RETURNMESSAGE: The uninstaller reported success (exit code {ExitCode}), but {AppName} is still listed as installed
+      RETURNMODESTR: error
+Comment === CLEANUP === remove temporary files, reset modes
+Comment === EXIT === result messages and fallback
+EndBDS
+  RETURNMESSAGE: {AppName} uninstalled
+  RETURNMODESTR: success
+Subroutine FindApp
+    SetVar AppView = x86
+    EvalVar
+      VARNAME: App
+      SOURCE: InstalledSoftwareInfo
+      Name: {AppName}
+    Conditional {App} <> FOUND
+        SetVar AppView = x64
+        SetX64Mode on
+        EvalVar
+          VARNAME: App
+          SOURCE: InstalledSoftwareInfo
+          Name: {AppName}
+        SetX64Mode off

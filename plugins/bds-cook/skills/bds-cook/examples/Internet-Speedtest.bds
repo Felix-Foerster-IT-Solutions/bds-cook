@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<baramundiDeployScript Version="2420" LastChange="08.12.2026 19:30:57">
+<META>
+<INFO Vendor="" Name="Internet-Speedtest" Version="1.0" Author="Felix Förster // IT Solutions" Comment="Misst Download und Latenz gegen speed.cloudflare.com, Ergebnis in den Jobdetails"/>
+<STATICVARS LoadInstallIni="1">
+<BMSVars></BMSVars>
+</STATICVARS>
+</META>
+<ACTIONS>
+<ACTION type="Comment" level="0" breakpoint="0" ignore_error="0" comment="1" is_included="0" logging_enabled="1">
+<DATA>
+<VALUE>Internet-Speedtest (Download 25 MB + Latenz gegen speed.cloudflare.com), Ergebnis als Jobmeldung. Felix Förster // IT Solutions, 08.12.2026</VALUE>
+</DATA>
+</ACTION>
+<ACTION type="SetVar" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<VARNAME>ErgebnisDatei</VARNAME>
+<VALUE>{%TEMP%}\bds_speedtest.txt</VALUE>
+<OPTIONS>0</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="SetVar" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<VARNAME>Ergebnis</VARNAME>
+<VALUE>Speedtest: kein Ergebnis aus PowerShell erhalten</VALUE>
+<OPTIONS>0</OPTIONS>
+</DATA>
+</ACTION>
+<ACTION type="RunEmbeddedScript" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<SCRIPTLANGUAGE>PowerShell</SCRIPTLANGUAGE>
+<RETURNCODES>0;1</RETURNCODES>
+<VARNAME>ExitCode</VARNAME>
+<SCRIPT># Speedtest gegen speed.cloudflare.com: Latenz (HTTP, Median aus 5) + Download 25 MB
+# Ergebnis als eine Zeile in die Ergebnisdatei (wird von bDS eingelesen)
+# Exitcode: 0 = Messung erfolgreich, 1 = Messung fehlgeschlagen
+$ErgebnisDatei = &apos;{ErgebnisDatei}&apos;
+$Bytes   = 25000000
+$Url     = &apos;https://speed.cloudflare.com/__down?bytes=&apos; + $Bytes
+$PingUrl = &apos;https://speed.cloudflare.com/__down?bytes=0&apos;
+$de      = [System.Globalization.CultureInfo]::GetCultureInfo(&apos;de-DE&apos;)
+$Code    = 0
+$client  = $null
+try {
+    [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+    Add-Type -AssemblyName System.Net.Http
+    $handler = New-Object System.Net.Http.HttpClientHandler
+    $handler.UseProxy = $true
+    $handler.UseDefaultCredentials = $true
+    $client = New-Object System.Net.Http.HttpClient($handler)
+    $client.Timeout = [TimeSpan]::FromSeconds(120)
+    $client.DefaultRequestHeaders.Add(&apos;User-Agent&apos;, &apos;baramundi-Speedtest&apos;)
+
+    # Latenz: erste Anfrage baut die Verbindung auf und wird verworfen
+    $null = $client.GetByteArrayAsync($PingUrl).GetAwaiter().GetResult()
+    $Zeiten = @()
+    for ($i = 0; $i -lt 5; $i++) {
+        $sw = [Diagnostics.Stopwatch]::StartNew()
+        $null = $client.GetByteArrayAsync($PingUrl).GetAwaiter().GetResult()
+        $sw.Stop()
+        $Zeiten += $sw.Elapsed.TotalMilliseconds
+    }
+    $Latenz = ($Zeiten | Sort-Object)[2]
+
+    # Download: Stream lesen und verwerfen, nichts auf die Platte schreiben
+    $sw = [Diagnostics.Stopwatch]::StartNew()
+    $resp = $client.GetAsync($Url, [System.Net.Http.HttpCompletionOption]::ResponseHeadersRead).GetAwaiter().GetResult()
+    $null = $resp.EnsureSuccessStatusCode()
+    $stream = $resp.Content.ReadAsStreamAsync().GetAwaiter().GetResult()
+    $buffer = New-Object byte[] 65536
+    $gelesen = 0
+    do {
+        $n = $stream.Read($buffer, 0, $buffer.Length)
+        $gelesen += $n
+    } while ($n -gt 0)
+    $sw.Stop()
+    $stream.Dispose()
+    $resp.Dispose()
+    if ($gelesen -lt $Bytes) { throw (&apos;Download unvollständig: &apos; + $gelesen + &apos; von &apos; + $Bytes + &apos; Bytes&apos;) }
+
+    $Mbit = ($gelesen * 8) / $sw.Elapsed.TotalSeconds / 1000000
+    $Text = &apos;Speedtest OK: Download &apos; + ([math]::Round($Mbit, 1)).ToString($de) + &apos; Mbit/s, Latenz &apos; + [math]::Round($Latenz) + &apos; ms (&apos; + [math]::Round($gelesen / 1000000) + &apos; MB in &apos; + ([math]::Round($sw.Elapsed.TotalSeconds, 1)).ToString($de) + &apos; s, speed.cloudflare.com)&apos;
+}
+catch {
+    $Code = 1
+    $Text = &apos;Speedtest fehlgeschlagen: &apos; + $_.Exception.GetBaseException().Message
+}
+finally {
+    if ($client) { $client.Dispose() }
+}
+$Text = ($Text -replace &apos;\s+&apos;, &apos; &apos;).Trim()
+[IO.File]::WriteAllText($ErgebnisDatei, $Text, [Text.Encoding]::Default)
+exit $Code
+</SCRIPT>
+<HIDDENEXECUTION>1</HIDDENEXECUTION>
+</DATA>
+</ACTION>
+<ACTION type="EvalVar" level="0" breakpoint="0" ignore_error="1" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<VARNAME>Ergebnis</VARNAME>
+<SOURCE>TextFile</SOURCE>
+<OPTIONS>0</OPTIONS>
+<Properties><PropertyEntry><Param>Index</Param><Value/></PropertyEntry><PropertyEntry><Param>Name</Param><Value>{ErgebnisDatei}</Value></PropertyEntry></Properties></DATA>
+</ACTION>
+<ACTION type="DeleteFiles" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<NAME>{ErgebnisDatei}</NAME>
+</DATA>
+</ACTION>
+<ACTION type="Conditional" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+</DATA>
+<CONDITION op1="{ExitCode}" op="&lt;&gt;" op2="0" options="1"/>
+</ACTION>
+<ACTION type="EndBDS" level="1" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<RETURNMESSAGE>{Ergebnis}</RETURNMESSAGE>
+<RETURNMODESTR>0</RETURNMODESTR>
+<RETURNCODESTR></RETURNCODESTR>
+</DATA>
+</ACTION>
+<ACTION type="EndBDS" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<RETURNMESSAGE>{Ergebnis}</RETURNMESSAGE>
+<RETURNMODESTR>1</RETURNMODESTR>
+<RETURNCODESTR></RETURNCODESTR>
+</DATA>
+</ACTION>
+</ACTIONS>
+</baramundiDeployScript>

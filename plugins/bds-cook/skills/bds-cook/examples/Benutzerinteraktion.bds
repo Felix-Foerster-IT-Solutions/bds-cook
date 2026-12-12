@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="ISO-8859-1"?>
+<baramundiDeployScript Version="2420" LastChange="08.12.2026 17:26:30">
+<META>
+<INFO Vendor="" Name="" Version="" Author="Felix Förster // IT Solutions" Comment=""/>
+<STATICVARS LoadInstallIni="1">
+<BMSVars></BMSVars>
+</STATICVARS>
+</META>
+<ACTIONS>
+<ACTION type="ShowMsg" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<FORMAT>0</FORMAT>
+<CONTENT>Das ist eine Textnachricht.</CONTENT>
+<OPTIONS>33</OPTIONS>
+<TIMEOUT>60</TIMEOUT>
+</DATA>
+</ACTION>
+<ACTION type="ShowMsg" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<FORMAT>1</FORMAT>
+<CONTENT>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;de&quot;&gt;
+&lt;head&gt;
+  &lt;meta charset=&quot;UTF-8&quot;&gt;
+  &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+  &lt;title&gt;Meine kleine Seite&lt;/title&gt;
+  &lt;style&gt;
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 650px;
+      margin: 4rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+      color: #222;
+    }
+    a {
+      color: #005fcc;
+    }
+  &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Hallo Welt!&lt;/h1&gt;
+  &lt;p&gt;Das ist meine erste kurze HTML-Seite. Hier kannst du Text, Links oder Listen einbauen.&lt;/p&gt;
+  &lt;p&gt;Mehr Grundlagen findest du im &lt;a href=&quot;https://wiki.selfhtml.org/wiki/HTML/Tutorials/Grundger%C3%BCst&quot;&gt;SELFHTML-Wiki Grundgerüst-Tutorial&lt;/a&gt;.&lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</CONTENT>
+<OPTIONS>39</OPTIONS>
+<TIMEOUT>60</TIMEOUT>
+</DATA>
+</ACTION>
+<ACTION type="ShowMsg" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<FORMAT>2</FORMAT>
+<CONTENT>www.youtube.com</CONTENT>
+<OPTIONS>63</OPTIONS>
+<TIMEOUT>60</TIMEOUT>
+</DATA>
+</ACTION>
+<ACTION type="ShowMsg" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<FORMAT>3</FORMAT>
+<CONTENT>C:\Temp\hinweis.png</CONTENT>
+<OPTIONS>15</OPTIONS>
+<TIMEOUT>60</TIMEOUT>
+</DATA>
+</ACTION>
+<ACTION type="UserInput" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<USERINPUTCAPTION>Das ist der Titel</USERINPUTCAPTION><USERINPUTTEXT>Das ist der Text</USERINPUTTEXT><VARNAME>ExitCode</VARNAME><USERINPUTBUTTONS><USERINPUTBUTTONTEXT>Schaltflächentext 1</USERINPUTBUTTONTEXT><USERINPUTBUTTONTEXT>Schaltflächentext 2</USERINPUTBUTTONTEXT><USERINPUTBUTTONTEXT>Schaltflächentext 3</USERINPUTBUTTONTEXT><USERINPUTBUTTONTEXT>Schaltflächentext 4</USERINPUTBUTTONTEXT><USERINPUTBUTTONTEXT>Schaltflächentext 5</USERINPUTBUTTONTEXT></USERINPUTBUTTONS><USERINPUTDEFAULTCHOICE>2</USERINPUTDEFAULTCHOICE><USERINPUTUSETIMEOUT>true</USERINPUTUSETIMEOUT><USERINPUTTIMEOUT>60</USERINPUTTIMEOUT><USERINPUTICON>32</USERINPUTICON></DATA>
+</ACTION>
+<ACTION type="UserInput" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<USERINPUTCAPTION>Das ist der Titel</USERINPUTCAPTION><USERINPUTTEXT>Das ist der Text</USERINPUTTEXT><VARNAME>ExitCode</VARNAME><USERINPUTBUTTONS><USERINPUTBUTTONTEXT>Schaltflächentext 1</USERINPUTBUTTONTEXT><USERINPUTBUTTONTEXT>Schaltflächentext 2</USERINPUTBUTTONTEXT><USERINPUTBUTTONTEXT>Schaltflächentext 3</USERINPUTBUTTONTEXT><USERINPUTBUTTONTEXT>Schaltflächentext 4</USERINPUTBUTTONTEXT><USERINPUTBUTTONTEXT>Schaltflächentext 5</USERINPUTBUTTONTEXT></USERINPUTBUTTONS><USERINPUTDEFAULTCHOICE>2</USERINPUTDEFAULTCHOICE><USERINPUTUSETIMEOUT>true</USERINPUTUSETIMEOUT><USERINPUTTIMEOUT>60</USERINPUTTIMEOUT><USERINPUTICON>64</USERINPUTICON></DATA>
+</ACTION>
+<ACTION type="UserInput" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<USERINPUTCAPTION>Das ist der Titel</USERINPUTCAPTION><USERINPUTTEXT>Das ist der Text</USERINPUTTEXT><VARNAME>ExitCode</VARNAME><USERINPUTBUTTONS><USERINPUTBUTTONTEXT>Schaltflächentext 1</USERINPUTBUTTONTEXT><USERINPUTBUTTONTEXT>Schaltflächentext 2</USERINPUTBUTTONTEXT><USERINPUTBUTTONTEXT>Schaltflächentext 3</USERINPUTBUTTONTEXT><USERINPUTBUTTONTEXT>Schaltflächentext 4</USERINPUTBUTTONTEXT><USERINPUTBUTTONTEXT>Schaltflächentext 5</USERINPUTBUTTONTEXT></USERINPUTBUTTONS><USERINPUTDEFAULTCHOICE>2</USERINPUTDEFAULTCHOICE><USERINPUTUSETIMEOUT>true</USERINPUTUSETIMEOUT><USERINPUTTIMEOUT>60</USERINPUTTIMEOUT><USERINPUTICON>48</USERINPUTICON></DATA>
+</ACTION>
+<ACTION type="UserInput" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<USERINPUTCAPTION>Das ist der Titel</USERINPUTCAPTION><USERINPUTTEXT>Das ist der Text</USERINPUTTEXT><VARNAME>ExitCode</VARNAME><USERINPUTBUTTONS><USERINPUTBUTTONTEXT>Schaltflächentext 1</USERINPUTBUTTONTEXT><USERINPUTBUTTONTEXT>Schaltflächentext 2</USERINPUTBUTTONTEXT><USERINPUTBUTTONTEXT>Schaltflächentext 3</USERINPUTBUTTONTEXT><USERINPUTBUTTONTEXT>Schaltflächentext 4</USERINPUTBUTTONTEXT><USERINPUTBUTTONTEXT>Schaltflächentext 5</USERINPUTBUTTONTEXT></USERINPUTBUTTONS><USERINPUTDEFAULTCHOICE>2</USERINPUTDEFAULTCHOICE><USERINPUTUSETIMEOUT>true</USERINPUTUSETIMEOUT><USERINPUTTIMEOUT>60</USERINPUTTIMEOUT><USERINPUTICON>16</USERINPUTICON></DATA>
+</ACTION>
+<ACTION type="UserInput" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<USERINPUTCAPTION>Das ist der Titel</USERINPUTCAPTION><USERINPUTTEXT>Das ist der Text</USERINPUTTEXT><VARNAME>ExitCode</VARNAME><USERINPUTBUTTONS><USERINPUTBUTTONTEXT>Schaltflächentext 1</USERINPUTBUTTONTEXT><USERINPUTBUTTONTEXT>Schaltflächentext 2</USERINPUTBUTTONTEXT><USERINPUTBUTTONTEXT>Schaltflächentext 3</USERINPUTBUTTONTEXT><USERINPUTBUTTONTEXT>Schaltflächentext 4</USERINPUTBUTTONTEXT><USERINPUTBUTTONTEXT>Schaltflächentext 5</USERINPUTBUTTONTEXT></USERINPUTBUTTONS><USERINPUTDEFAULTCHOICE>10000</USERINPUTDEFAULTCHOICE><USERINPUTUSETIMEOUT>true</USERINPUTUSETIMEOUT><USERINPUTTIMEOUT>60</USERINPUTTIMEOUT><USERINPUTICON>16</USERINPUTICON></DATA>
+</ACTION>
+<ACTION type="UserInput" level="0" breakpoint="0" ignore_error="0" comment="0" is_included="0" logging_enabled="1">
+<DATA>
+<USERINPUTCAPTION>Das ist der Titel</USERINPUTCAPTION><USERINPUTTEXT>Das ist der Text</USERINPUTTEXT><VARNAME>ExitCode</VARNAME><USERINPUTBUTTONS><USERINPUTBUTTONTEXT>Schaltflächentext 1</USERINPUTBUTTONTEXT><USERINPUTBUTTONTEXT>Schaltflächentext 2</USERINPUTBUTTONTEXT><USERINPUTBUTTONTEXT>Schaltflächentext 3</USERINPUTBUTTONTEXT><USERINPUTBUTTONTEXT>Schaltflächentext 4</USERINPUTBUTTONTEXT><USERINPUTBUTTONTEXT>Schaltflächentext 5</USERINPUTBUTTONTEXT></USERINPUTBUTTONS><USERINPUTDEFAULTCHOICE>10000</USERINPUTDEFAULTCHOICE><USERINPUTUSETIMEOUT>false</USERINPUTUSETIMEOUT><USERINPUTTIMEOUT>60</USERINPUTTIMEOUT><USERINPUTICON>16</USERINPUTICON></DATA>
+</ACTION>
+</ACTIONS>
+</baramundiDeployScript>

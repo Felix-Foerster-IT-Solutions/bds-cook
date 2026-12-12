@@ -1,0 +1,47 @@
+bds-plan 1
+# Recipe: Set a value under HKLM in the 64-bit registry and read it back
+# Use:    bds_tool.py new Name.bdsplan --recipe registry-set --title "..." --description "..." --set "Name=value" ...
+# Values: Registry Key = key without hive, e.g. SOFTWARE\Vendor\Product
+#         Value Name = name of the value
+#         Value = the data to write
+# Exits:  error "could not write" | error "reads back differently" | success
+# The value type is REG_SZ. For a number change REGVALUETYPE to REG_DWORD.
+# For the 32-bit view (WOW6432Node) remove both SetX64Mode lines.
+# CHECK stays empty on purpose: writing the same value again changes nothing, so there is nothing to skip.
+#@body
+Comment === SETUP === parameters and variables
+SetVar RegKey = [[Registry Key]]
+SetVar RegValueName = [[Value Name]]
+SetVar RegValue = [[Value]]
+Comment === CHECK === preconditions, exit early if there is nothing to do
+Comment === RUN === install, uninstall or configure
+SetX64Mode on
+SetRegValue
+  REGISTRY: HKLM
+  REGKEY: {RegKey}
+  REGVALUENAME: {RegValueName}
+  VALUE: {RegValue}
+  REGVALUETYPE: REG_SZ
+  ignore_error: 1
+Conditional {BDScript.LastResult} = FAILED
+    SetX64Mode off
+    EndBDS
+      RETURNMESSAGE: Could not write HKLM\{RegKey}, value {RegValueName}
+      RETURNMODESTR: error
+Comment === VERIFY === confirm the result
+EvalVar
+  VARNAME: RegCheck
+  SOURCE: Registry
+  Key: {RegKey}
+  Registry: HKEY_LOCAL_MACHINE
+  Value: {RegValueName}
+Comment === CLEANUP === remove temporary files, reset modes
+SetX64Mode off
+Comment === EXIT === result messages and fallback
+Conditional {RegCheck} <> {RegValue}
+    EndBDS
+      RETURNMESSAGE: HKLM\{RegKey}, value {RegValueName} reads back as {RegCheck} instead of {RegValue}
+      RETURNMODESTR: error
+EndBDS
+  RETURNMESSAGE: HKLM\{RegKey}, value {RegValueName} set to {RegValue}
+  RETURNMODESTR: success

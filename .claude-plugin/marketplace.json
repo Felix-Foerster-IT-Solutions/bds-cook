@@ -1,0 +1,14 @@
+{
+  "name": "bds-cook",
+  "owner": { "name": "Felix Förster // IT Solutions" },
+  "description": "Unofficial community skills for baramundi Deploy Scripts (.bds): create, review and modify scripts for Automation Studio.",
+  "plugins": [
+    {
+      "name": "bds-cook",
+      "source": "./plugins/bds-cook",
+      "description": "Create, review and modify baramundi Deploy Scripts (.bds) for Automation Studio 2026 R1, with interview, generator and checker.",
+      "category": "it-administration",
+      "tags": ["baramundi", "bds", "deploy-script", "automation-studio"]
+    }
+  ]
+}

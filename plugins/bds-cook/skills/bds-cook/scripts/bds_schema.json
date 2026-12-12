@@ -1,0 +1,2888 @@
+{
+ "schema": "2420",
+ "product": "baramundi 2026 R1",
+ "attributes": [
+  "level",
+  "breakpoint",
+  "ignore_error",
+  "comment",
+  "is_included",
+  "logging_enabled"
+ ],
+ "operators": [
+  "=",
+  "<>",
+  ">",
+  "<",
+  ">=",
+  "<=",
+  "STARTSWITH",
+  "ENDSWITH",
+  "CONTAINS",
+  "MATCHES",
+  "DOESNOTMATCH"
+ ],
+ "types": {
+  "ShowMsg": {
+   "section": "User interaction",
+   "label": "Show message",
+   "elements": [
+    "FORMAT",
+    "CONTENT",
+    "OPTIONS",
+    "TIMEOUT"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {
+    "FORMAT": {
+     "enum": {
+      "0": [
+       "text",
+       "confirmed"
+      ],
+      "1": [
+       "HTML",
+       "confirmed"
+      ],
+      "2": [
+       "URL",
+       "confirmed"
+      ],
+      "3": [
+       "file path (help); raw image bytes in one export",
+       "assumption"
+      ]
+     },
+     "name_kind": "enum",
+     "names": {
+      "0": "text",
+      "1": "html",
+      "2": "url",
+      "3": "file"
+     },
+     "name_status": {
+      "0": "confirmed",
+      "1": "confirmed",
+      "2": "confirmed",
+      "3": "assumption"
+     }
+    },
+    "OPTIONS": {
+     "bits": {
+      "1": [
+       "close after TIMEOUT",
+       "confirmed"
+      ],
+      "2": [
+       "influence part, only 0/6/14 allowed",
+       "confirmed"
+      ],
+      "4": [
+       "influence part",
+       "confirmed"
+      ],
+      "8": [
+       "influence part",
+       "confirmed"
+      ],
+      "16": [
+       "continue script immediately",
+       "confirmed"
+      ],
+      "32": [
+       "keep window in foreground",
+       "confirmed"
+      ]
+     },
+     "name_kind": "bits",
+     "names": {
+      "1": "timeout",
+      "6": "user-can-change",
+      "14": "user-can-disable",
+      "16": "continue",
+      "32": "foreground"
+     },
+     "name_status": {
+      "1": "confirmed",
+      "6": "confirmed",
+      "14": "confirmed",
+      "16": "confirmed",
+      "32": "confirmed"
+     }
+    },
+    "TIMEOUT": {
+     "min": 10,
+     "status": "confirmed"
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {
+    "FORMAT": "0",
+    "OPTIONS": "0",
+    "TIMEOUT": "60"
+   },
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_b031.bds"
+  },
+  "UserInput": {
+   "section": "User interaction",
+   "label": "User input",
+   "elements": [
+    "USERINPUTCAPTION",
+    "USERINPUTTEXT",
+    "VARNAME",
+    "USERINPUTBUTTONS",
+    "USERINPUTBUTTONS/USERINPUTBUTTONTEXT",
+    "USERINPUTDEFAULTCHOICE",
+    "USERINPUTUSETIMEOUT",
+    "USERINPUTTIMEOUT",
+    "USERINPUTICON"
+   ],
+   "after_data": [],
+   "repeatable": [
+    "USERINPUTBUTTONS/USERINPUTBUTTONTEXT"
+   ],
+   "values": {
+    "USERINPUTUSETIMEOUT": {
+     "enum": {
+      "true": [
+       "timeout on",
+       "confirmed"
+      ],
+      "false": [
+       "timeout off",
+       "confirmed"
+      ]
+     }
+    },
+    "USERINPUTICON": {
+     "enum": {
+      "16": [
+       "error",
+       "confirmed"
+      ],
+      "32": [
+       "question",
+       "confirmed"
+      ],
+      "48": [
+       "warning",
+       "confirmed"
+      ],
+      "64": [
+       "information",
+       "confirmed"
+      ]
+     },
+     "name_kind": "enum",
+     "names": {
+      "16": "error",
+      "32": "question",
+      "48": "warning",
+      "64": "information"
+     },
+     "name_status": {
+      "16": "confirmed",
+      "32": "confirmed",
+      "48": "confirmed",
+      "64": "confirmed"
+     }
+    },
+    "USERINPUTDEFAULTCHOICE": {
+     "enum": {
+      "2": [
+       "cancel",
+       "confirmed"
+      ],
+      "10000": [
+       "button 1",
+       "confirmed"
+      ],
+      "10001": [
+       "button 2",
+       "confirmed"
+      ],
+      "10002": [
+       "button 3",
+       "confirmed"
+      ],
+      "10003": [
+       "button 4",
+       "confirmed"
+      ],
+      "10004": [
+       "button 5",
+       "confirmed"
+      ]
+     },
+     "name_kind": "enum",
+     "names": {
+      "2": "cancel",
+      "10000": "button1",
+      "10001": "button2",
+      "10002": "button3",
+      "10003": "button4",
+      "10004": "button5"
+     },
+     "name_status": {
+      "2": "confirmed",
+      "10000": "confirmed",
+      "10001": "confirmed",
+      "10002": "confirmed",
+      "10003": "confirmed",
+      "10004": "confirmed"
+     }
+    }
+   },
+   "layout": {
+    "glued": [
+     "USERINPUTBUTTONS",
+     "USERINPUTCAPTION",
+     "USERINPUTDEFAULTCHOICE",
+     "USERINPUTICON",
+     "USERINPUTTEXT",
+     "USERINPUTTIMEOUT",
+     "USERINPUTUSETIMEOUT",
+     "VARNAME"
+    ],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {
+    "VARNAME": "",
+    "USERINPUTDEFAULTCHOICE": "2",
+    "USERINPUTUSETIMEOUT": "false",
+    "USERINPUTTIMEOUT": "60",
+    "USERINPUTICON": "32"
+   },
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_7872.bds"
+  },
+  "SetVar": {
+   "section": "Variables",
+   "label": "Set variable",
+   "elements": [
+    "VARNAME",
+    "VALUE",
+    "OPTIONS"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {
+    "OPTIONS": {
+     "name_kind": "bits",
+     "names": {
+      "1": "keep-existing"
+     },
+     "name_status": {
+      "1": "confirmed"
+     }
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {
+    "OPTIONS": "0"
+   },
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [
+    "VARNAME",
+    "VALUE"
+   ],
+   "export": "studio_e50f.bds"
+  },
+  "EvalVar": {
+   "section": "Variables",
+   "label": "Determine variable",
+   "elements": [
+    "VARNAME",
+    "SOURCE",
+    "OPTIONS",
+    "Properties",
+    "Properties/PropertyEntry",
+    "Properties/PropertyEntry/Param",
+    "Properties/PropertyEntry/Value"
+   ],
+   "after_data": [],
+   "repeatable": [
+    "Properties/PropertyEntry",
+    "Properties/PropertyEntry/Param",
+    "Properties/PropertyEntry/Value"
+   ],
+   "values": {
+    "OPTIONS": {
+     "name_kind": "bits",
+     "names": {
+      "1": "keep-existing"
+     },
+     "name_status": {
+      "1": "confirmed"
+     }
+    }
+   },
+   "layout": {
+    "glued": [
+     "Properties"
+    ],
+    "selfclose": [
+     "Properties//Value"
+    ],
+    "attrs": {}
+   },
+   "defaults": {
+    "OPTIONS": "0"
+   },
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_e50f.bds",
+   "properties": {
+    "key": "SOURCE",
+    "params": {
+     "Expression": [
+      "Expression"
+     ],
+     "FileInfo": [
+      "FileTimes",
+      "Name"
+     ],
+     "IniFile": [
+      "File",
+      "Param",
+      "Section"
+     ],
+     "InstalledSoftwareInfo": [
+      "Name"
+     ],
+     "ProcessInfo": [
+      "Name"
+     ],
+     "Registry": [
+      "Key",
+      "Registry",
+      "Value"
+     ],
+     "StringReplacement": [
+      "Replace",
+      "Replacement",
+      "String"
+     ],
+     "StringToken": [
+      "Delimiter",
+      "Index",
+      "String"
+     ],
+     "SubString": [
+      "Length",
+      "Start",
+      "String"
+     ],
+     "TextFile": [
+      "Index",
+      "Name"
+     ],
+     "XML": [
+      "Attribute",
+      "Default",
+      "Name",
+      "Path"
+     ],
+     "bImageFile": [
+      "Name"
+     ]
+    },
+    "always": {
+     "Expression": [
+      "Expression"
+     ],
+     "FileInfo": [
+      "FileTimes",
+      "Name"
+     ],
+     "IniFile": [
+      "File",
+      "Param",
+      "Section"
+     ],
+     "InstalledSoftwareInfo": [
+      "Name"
+     ],
+     "ProcessInfo": [
+      "Name"
+     ],
+     "Registry": [
+      "Key",
+      "Registry",
+      "Value"
+     ],
+     "StringReplacement": [
+      "Replace",
+      "Replacement",
+      "String"
+     ],
+     "StringToken": [
+      "Delimiter",
+      "Index",
+      "String"
+     ],
+     "SubString": [
+      "Length",
+      "Start",
+      "String"
+     ],
+     "TextFile": [
+      "Index",
+      "Name"
+     ],
+     "XML": [
+      "Attribute",
+      "Default",
+      "Name",
+      "Path"
+     ],
+     "bImageFile": [
+      "Name"
+     ]
+    }
+   }
+  },
+  "Comment": {
+   "section": "Program flow",
+   "label": "Comment",
+   "elements": [
+    "VALUE"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {},
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {},
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "1",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [
+    "VALUE"
+   ],
+   "export": "studio_d1b5.bds"
+  },
+  "Label": {
+   "section": "Program flow",
+   "label": "Label",
+   "elements": [
+    "NAME"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {},
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {},
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [
+    "NAME"
+   ],
+   "export": "studio_gesamt_1907.bds"
+  },
+  "GotoLabel": {
+   "section": "Program flow",
+   "label": "Go to label",
+   "elements": [
+    "NAME"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {},
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {},
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [
+    "NAME"
+   ],
+   "export": "studio_gesamt_1907.bds"
+  },
+  "Subroutine": {
+   "section": "Program flow",
+   "label": "Subroutine",
+   "elements": [
+    "NAME"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {},
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {},
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [
+    "NAME"
+   ],
+   "export": "studio_e50f.bds"
+  },
+  "CallSubroutine": {
+   "section": "Program flow",
+   "label": "Call subroutine",
+   "elements": [
+    "NAME"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {},
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {},
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [
+    "NAME"
+   ],
+   "export": "studio_e50f.bds"
+  },
+  "Conditional": {
+   "section": "Program flow",
+   "label": "Conditional group",
+   "elements": [],
+   "after_data": [
+    "CONDITION"
+   ],
+   "repeatable": [],
+   "values": {
+    "@options": {
+     "bits": {
+      "1": [
+       "case-sensitive",
+       "confirmed"
+      ],
+      "2": [
+       "compare as version number",
+       "confirmed"
+      ]
+     },
+     "name_kind": "bits",
+     "names": {
+      "1": "case-sensitive",
+      "2": "version"
+     },
+     "name_status": {
+      "1": "confirmed",
+      "2": "confirmed"
+     }
+    },
+    "@op": {
+     "enum": {
+      "=": [
+       "operator",
+       "confirmed"
+      ],
+      "<>": [
+       "operator",
+       "confirmed"
+      ],
+      ">": [
+       "operator",
+       "confirmed"
+      ],
+      "<": [
+       "operator",
+       "confirmed"
+      ],
+      ">=": [
+       "operator",
+       "confirmed"
+      ],
+      "<=": [
+       "operator",
+       "confirmed"
+      ],
+      "STARTSWITH": [
+       "operator",
+       "confirmed"
+      ],
+      "ENDSWITH": [
+       "operator",
+       "confirmed"
+      ],
+      "CONTAINS": [
+       "operator",
+       "confirmed"
+      ],
+      "MATCHES": [
+       "operator",
+       "confirmed"
+      ],
+      "DOESNOTMATCH": [
+       "operator",
+       "confirmed"
+      ]
+     }
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {
+    "@options": "1"
+   },
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_e50f.bds"
+  },
+  "EndBDS": {
+   "section": "Program flow",
+   "label": "End script",
+   "elements": [
+    "RETURNMESSAGE",
+    "RETURNMODESTR",
+    "RETURNCODESTR"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {
+    "RETURNMODESTR": {
+     "enum": {
+      "0": [
+       "with error",
+       "confirmed"
+      ],
+      "1": [
+       "with success",
+       "confirmed"
+      ],
+      "2": [
+       "with return value (RETURNCODESTR)",
+       "confirmed"
+      ]
+     },
+     "name_kind": "enum",
+     "names": {
+      "0": "error",
+      "1": "success",
+      "2": "return-value"
+     },
+     "name_status": {
+      "0": "confirmed",
+      "1": "confirmed",
+      "2": "confirmed"
+     }
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {
+    "RETURNMESSAGE": "",
+    "RETURNCODESTR": ""
+   },
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_e50f.bds"
+  },
+  "IncludeBDS": {
+   "section": "Program flow",
+   "label": "Include bDS",
+   "elements": [
+    "FILENAME",
+    "DATERESOLVED",
+    "FILENAMERESOLVED",
+    "RESOLVINGMACHINE",
+    "RESOLVEERROR"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {
+    "DATERESOLVED": {
+     "fixed": "0",
+     "status": "confirmed"
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {
+    "DATERESOLVED": "0",
+    "FILENAMERESOLVED": "",
+    "RESOLVINGMACHINE": "",
+    "RESOLVEERROR": ""
+   },
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_include_deletegroup.bds"
+  },
+  "LaunchProcess": {
+   "section": "System functions",
+   "label": "Start process",
+   "elements": [
+    "COMMAND",
+    "PARAM",
+    "RETURNCODES",
+    "VARNAME",
+    "PIDVARNAME",
+    "OPTIONS"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {
+    "OPTIONS": {
+     "bits": {
+      "1": [
+       "wait for termination",
+       "confirmed"
+      ],
+      "2": [
+       "start minimised",
+       "assumption"
+      ],
+      "4": [
+       "start hidden",
+       "assumption"
+      ]
+     },
+     "name_kind": "bits",
+     "names": {
+      "1": "wait",
+      "2": "minimized",
+      "4": "hidden"
+     },
+     "name_status": {
+      "1": "confirmed",
+      "2": "assumption",
+      "4": "assumption"
+     }
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {
+    "PARAM": "",
+    "RETURNCODES": "0",
+    "VARNAME": "",
+    "PIDVARNAME": "",
+    "OPTIONS": "1"
+   },
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_e50f.bds"
+  },
+  "TerminateProcess": {
+   "section": "System functions",
+   "label": "Terminate process",
+   "elements": [
+    "NAME",
+    "OPTIONS",
+    "RETURNCODE"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {
+    "OPTIONS": {
+     "bits": {
+      "1": [
+       "error if process does not exist",
+       "confirmed"
+      ],
+      "2": [
+       "no visible setting in the dialog, do not write it",
+       "open"
+      ]
+     },
+     "name_kind": "bits",
+     "names": {
+      "1": "error-if-missing"
+     },
+     "name_status": {
+      "1": "confirmed"
+     }
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {
+    "OPTIONS": "0",
+    "RETURNCODE": "0"
+   },
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_e50f.bds"
+  },
+  "RunEmbeddedCmd": {
+   "section": "System functions",
+   "label": "Embedded CMD",
+   "elements": [
+    "SCRIPT",
+    "RETURNCODES",
+    "VARNAME",
+    "OPTIONS",
+    "HIDDENEXECUTION"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {},
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {
+    "RETURNCODES": "0",
+    "VARNAME": "",
+    "OPTIONS": "1",
+    "HIDDENEXECUTION": "1"
+   },
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_gesamt_1907.bds"
+  },
+  "RunEmbeddedScript": {
+   "section": "System functions",
+   "label": "Embedded script",
+   "elements": [
+    "SCRIPTLANGUAGE",
+    "RETURNCODES",
+    "VARNAME",
+    "SCRIPT",
+    "HIDDENEXECUTION"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {
+    "SCRIPTLANGUAGE": {
+     "enum": {
+      "PowerShell": [
+       "",
+       "confirmed"
+      ],
+      "PowerShell Core": [
+       "",
+       "assumption"
+      ],
+      "VBScript": [
+       "",
+       "confirmed"
+      ],
+      "VBScript (WSH)": [
+       "",
+       "assumption"
+      ],
+      "JScript": [
+       "",
+       "assumption"
+      ],
+      "JScript (WSH)": [
+       "",
+       "assumption"
+      ]
+     }
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {
+    "RETURNCODES": "0",
+    "VARNAME": "",
+    "HIDDENEXECUTION": "1"
+   },
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_e50f.bds"
+  },
+  "Wait": {
+   "section": "System functions",
+   "label": "Wait",
+   "elements": [
+    "TYPE",
+    "Properties",
+    "Properties/PropertyEntry",
+    "Properties/PropertyEntry/Param",
+    "Properties/PropertyEntry/Value"
+   ],
+   "after_data": [],
+   "repeatable": [
+    "Properties/PropertyEntry",
+    "Properties/PropertyEntry/Param",
+    "Properties/PropertyEntry/Value"
+   ],
+   "values": {},
+   "layout": {
+    "glued": [
+     "Properties"
+    ],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {},
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_e50f.bds",
+   "properties": {
+    "key": "TYPE",
+    "params": {
+     "Duration": [
+      "Duration"
+     ],
+     "ProcessTermination": [
+      "Duration",
+      "Process",
+      "Timeout"
+     ]
+    },
+    "always": {
+     "Duration": [
+      "Duration"
+     ],
+     "ProcessTermination": [
+      "Duration",
+      "Process",
+      "Timeout"
+     ]
+    }
+   }
+  },
+  "RegisterComponent": {
+   "section": "System functions",
+   "label": "Register component",
+   "elements": [
+    "NAME"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {},
+   "layout": {
+    "glued": [
+     "NAME"
+    ],
+    "selfclose": [],
+    "attrs": {
+     "NAME": [
+      "unregister"
+     ]
+    }
+   },
+   "defaults": {
+    "@unregister": "false"
+   },
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [
+    "NAME"
+   ],
+   "export": "studio_gesamt_1907.bds"
+  },
+  "SetDisplayMode": {
+   "section": "System functions",
+   "label": "Set display mode",
+   "elements": [
+    "XRESOLUTION",
+    "YRESOLUTION",
+    "COLORDEPTH",
+    "REFRESHRATE"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {},
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {},
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_gesamt_1907.bds"
+  },
+  "SetX64Mode": {
+   "section": "System functions",
+   "label": "Set x64 mode",
+   "elements": [
+    "MODE"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {
+    "MODE": {
+     "name_kind": "enum",
+     "names": {
+      "0": "off",
+      "1": "on"
+     },
+     "name_status": {
+      "0": "confirmed",
+      "1": "confirmed"
+     }
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {},
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [
+    "MODE"
+   ],
+   "export": "studio_gesamt_1907.bds"
+  },
+  "Acl": {
+   "section": "System functions",
+   "label": "Edit permissions",
+   "elements": [
+    "OBJECT",
+    "OBJECTTYPE",
+    "ACTIONTYPE",
+    "Properties",
+    "Properties/PropertyEntry",
+    "Properties/PropertyEntry/Param",
+    "Properties/PropertyEntry/Value"
+   ],
+   "after_data": [],
+   "repeatable": [
+    "Properties/PropertyEntry",
+    "Properties/PropertyEntry/Param",
+    "Properties/PropertyEntry/Value"
+   ],
+   "values": {
+    "OBJECTTYPE": {
+     "name_kind": "enum",
+     "names": {
+      "1": "file",
+      "2": "folder",
+      "3": "registry",
+      "4": "printer"
+     },
+     "name_status": {
+      "1": "confirmed",
+      "2": "confirmed",
+      "3": "confirmed",
+      "4": "confirmed"
+     }
+    },
+    "ACTIONTYPE": {
+     "name_kind": "enum",
+     "names": {
+      "1": "set",
+      "2": "add",
+      "3": "deny",
+      "4": "remove-all"
+     },
+     "name_status": {
+      "1": "confirmed",
+      "2": "confirmed",
+      "3": "confirmed",
+      "4": "confirmed"
+     }
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {},
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_gesamt_1907.bds",
+   "properties": {
+    "key": "OBJECTTYPE+ACTIONTYPE",
+    "params": {
+     "1+1": [
+      "ChangeRight",
+      "FullRight",
+      "ReadExecuteRight",
+      "ReadRight",
+      "Trustee",
+      "TrusteeSID",
+      "WriteRight"
+     ],
+     "1+2": [
+      "ChangeRight",
+      "FullRight",
+      "ReadExecuteRight",
+      "ReadRight",
+      "Trustee",
+      "TrusteeSID",
+      "WriteRight"
+     ],
+     "1+3": [
+      "ChangeRight",
+      "FullRight",
+      "ReadExecuteRight",
+      "ReadRight",
+      "Trustee",
+      "TrusteeSID",
+      "WriteRight"
+     ],
+     "1+4": [
+      "Trustee",
+      "TrusteeSID"
+     ],
+     "2+1": [
+      "ChangeRight",
+      "FullRight",
+      "ListFolderRight",
+      "ReadExecuteRight",
+      "ReadRight",
+      "RecursiveDirectories",
+      "RecursiveFiles",
+      "Trustee",
+      "TrusteeSID",
+      "WriteRight"
+     ],
+     "2+2": [
+      "ChangeRight",
+      "FullRight",
+      "ListFolderRight",
+      "ReadExecuteRight",
+      "ReadRight",
+      "RecursiveDirectories",
+      "RecursiveFiles",
+      "Trustee",
+      "TrusteeSID",
+      "WriteRight"
+     ],
+     "3+1": [
+      "FullRight",
+      "ReadRight",
+      "RecursiveDirectories",
+      "Trustee",
+      "TrusteeSID"
+     ],
+     "4+1": [
+      "FullRight",
+      "ManageDocumentsRight",
+      "ManagePrinterRight",
+      "PrintRight",
+      "Trustee",
+      "TrusteeSID"
+     ]
+    },
+    "always": {
+     "1+1": [
+      "ChangeRight",
+      "FullRight",
+      "ReadExecuteRight",
+      "ReadRight",
+      "Trustee",
+      "TrusteeSID",
+      "WriteRight"
+     ],
+     "1+2": [
+      "ChangeRight",
+      "FullRight",
+      "ReadExecuteRight",
+      "ReadRight",
+      "Trustee",
+      "TrusteeSID",
+      "WriteRight"
+     ],
+     "1+3": [
+      "ChangeRight",
+      "FullRight",
+      "ReadExecuteRight",
+      "ReadRight",
+      "Trustee",
+      "TrusteeSID",
+      "WriteRight"
+     ],
+     "1+4": [
+      "Trustee",
+      "TrusteeSID"
+     ],
+     "2+1": [
+      "ChangeRight",
+      "FullRight",
+      "ListFolderRight",
+      "ReadExecuteRight",
+      "ReadRight",
+      "RecursiveDirectories",
+      "RecursiveFiles",
+      "Trustee",
+      "TrusteeSID",
+      "WriteRight"
+     ],
+     "2+2": [
+      "ChangeRight",
+      "FullRight",
+      "ListFolderRight",
+      "ReadExecuteRight",
+      "ReadRight",
+      "RecursiveDirectories",
+      "RecursiveFiles",
+      "Trustee",
+      "TrusteeSID",
+      "WriteRight"
+     ],
+     "3+1": [
+      "FullRight",
+      "ReadRight",
+      "RecursiveDirectories",
+      "Trustee",
+      "TrusteeSID"
+     ],
+     "4+1": [
+      "FullRight",
+      "ManageDocumentsRight",
+      "ManagePrinterRight",
+      "PrintRight",
+      "Trustee",
+      "TrusteeSID"
+     ]
+    }
+   }
+  },
+  "KeyboardMouseLock": {
+   "section": "System functions",
+   "label": "Keyboard and mouse lock",
+   "elements": [
+    "KEYBOARDMOUSELOCK"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {},
+   "layout": {
+    "glued": [
+     "KEYBOARDMOUSELOCK"
+    ],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {},
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [
+    "KEYBOARDMOUSELOCK"
+   ],
+   "export": "studio_gesamt_1907.bds"
+  },
+  "CopyFiles": {
+   "section": "File operations",
+   "label": "Copy files",
+   "elements": [
+    "SOURCE",
+    "DESTINATION",
+    "FILES",
+    "OPTIONS"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {
+    "OPTIONS": {
+     "name_kind": "bits",
+     "names": {
+      "1": "overwrite",
+      "2": "overwrite-readonly",
+      "4": "keep-newer",
+      "8": "replace-on-reboot",
+      "16": "subfolders",
+      "32": "backup",
+      "64": "ntfs-permissions"
+     },
+     "name_status": {
+      "1": "confirmed",
+      "2": "confirmed",
+      "4": "confirmed",
+      "8": "confirmed",
+      "16": "confirmed",
+      "32": "confirmed",
+      "64": "confirmed"
+     }
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {
+    "FILES": "*"
+   },
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_gesamt_1907.bds"
+  },
+  "DeleteFiles": {
+   "section": "File operations",
+   "label": "Delete files",
+   "elements": [
+    "NAME"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {},
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {},
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [
+    "NAME"
+   ],
+   "export": "studio_gesamt_1907.bds"
+  },
+  "MoveFileOrFolder": {
+   "section": "File operations",
+   "label": "Move files and folders",
+   "elements": [
+    "SOURCE",
+    "DESTINATION"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {},
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {},
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_gesamt_1907.bds"
+  },
+  "CreateFolder": {
+   "section": "File operations",
+   "label": "Create folder",
+   "elements": [
+    "NAME",
+    "OPTIONS"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {},
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {
+    "OPTIONS": "0"
+   },
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_e50f.bds"
+  },
+  "DeleteFolder": {
+   "section": "File operations",
+   "label": "Delete folder",
+   "elements": [
+    "NAME"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {},
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {},
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [
+    "NAME"
+   ],
+   "export": "studio_e50f.bds"
+  },
+  "CreateShortcut": {
+   "section": "File operations",
+   "label": "Create shortcut",
+   "elements": [
+    "NAME",
+    "FILENAME",
+    "ARGEUMENT",
+    "WORKINGDIR",
+    "SYMBOL",
+    "DESCRIPTION",
+    "RELPATH",
+    "USERTYPE",
+    "LOCATIONTYPE",
+    "SHOWSTYLE"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {
+    "USERTYPE": {
+     "name_kind": "enum",
+     "names": {
+      "0": "all-users",
+      "1": "current-user",
+      "2": "default-user"
+     },
+     "name_status": {
+      "0": "confirmed",
+      "1": "assumption",
+      "2": "assumption"
+     }
+    },
+    "LOCATIONTYPE": {
+     "name_kind": "enum",
+     "names": {
+      "0": "desktop",
+      "1": "start-menu",
+      "2": "programs",
+      "3": "autostart"
+     },
+     "name_status": {
+      "0": "confirmed",
+      "1": "assumption",
+      "2": "assumption",
+      "3": "assumption"
+     }
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {
+    "ARGEUMENT": "",
+    "WORKINGDIR": "",
+    "SYMBOL": "",
+    "DESCRIPTION": "",
+    "RELPATH": "",
+    "SHOWSTYLE": "NORMAL"
+   },
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_gesamt_1907.bds"
+  },
+  "DeleteShortcut": {
+   "section": "File operations",
+   "label": "Delete shortcut",
+   "elements": [
+    "NAME",
+    "USERTYPE",
+    "LOCATIONTYPE"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {
+    "USERTYPE": {
+     "name_kind": "enum",
+     "names": {
+      "0": "all-users",
+      "1": "current-user",
+      "2": "default-user"
+     },
+     "name_status": {
+      "0": "confirmed",
+      "1": "assumption",
+      "2": "assumption"
+     }
+    },
+    "LOCATIONTYPE": {
+     "name_kind": "enum",
+     "names": {
+      "0": "desktop",
+      "1": "start-menu",
+      "2": "programs",
+      "3": "autostart"
+     },
+     "name_status": {
+      "0": "confirmed",
+      "1": "assumption",
+      "2": "assumption",
+      "3": "assumption"
+     }
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {},
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_gesamt_1907.bds"
+  },
+  "CopyFileReplaceVars": {
+   "section": "File operations",
+   "label": "Variable replacement in file",
+   "elements": [
+    "SOURCE",
+    "DESTINATION"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {},
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {},
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_gesamt_1907.bds"
+  },
+  "CreateFile": {
+   "section": "File operations",
+   "label": "Create file",
+   "elements": [
+    "FILENAME",
+    "ENCODING",
+    "CONTENT",
+    "OPTIONS"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {
+    "OPTIONS": {
+     "enum": {
+      "0": [
+       "do not overwrite (fails if file exists)",
+       "confirmed"
+      ],
+      "1": [
+       "overwrite",
+       "confirmed"
+      ],
+      "2": [
+       "append, no line break added",
+       "confirmed"
+      ]
+     },
+     "name_kind": "enum",
+     "names": {
+      "0": "no-overwrite",
+      "1": "overwrite",
+      "2": "append"
+     },
+     "name_status": {
+      "0": "confirmed",
+      "1": "confirmed",
+      "2": "confirmed"
+     }
+    },
+    "ENCODING": {
+     "enum": {
+      "0": [
+       "ANSI",
+       "confirmed"
+      ],
+      "1": [
+       "UTF-8 with BOM",
+       "confirmed"
+      ]
+     },
+     "name_kind": "enum",
+     "names": {
+      "0": "ansi",
+      "1": "utf8-bom"
+     },
+     "name_status": {
+      "0": "confirmed",
+      "1": "confirmed"
+     }
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {},
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_e50f.bds"
+  },
+  "DownloadFile": {
+   "section": "File operations",
+   "label": "Download file",
+   "elements": [
+    "URL",
+    "FILENAME",
+    "OPTIONS"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {
+    "OPTIONS": {
+     "bits": {
+      "1": [
+       "overwrite",
+       "assumption"
+      ]
+     },
+     "name_kind": "bits",
+     "names": {
+      "1": "overwrite"
+     },
+     "name_status": {
+      "1": "assumption"
+     }
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {
+    "OPTIONS": "1"
+   },
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_gesamt_1907.bds"
+  },
+  "Unzip": {
+   "section": "File operations",
+   "label": "Extract archive",
+   "elements": [
+    "FILENAME",
+    "TARGET",
+    "OPTIONS"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {},
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {
+    "OPTIONS": "0"
+   },
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_gesamt_1907.bds"
+  },
+  "SetIniValue": {
+   "section": "File operations",
+   "label": "Set value in INI file",
+   "elements": [
+    "INIFILE",
+    "SECTION",
+    "INIVALUENAME",
+    "VALUE"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {},
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {},
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_gesamt_1907.bds"
+  },
+  "CreateRegKey": {
+   "section": "Registry",
+   "label": "Create registry key",
+   "elements": [
+    "REGISTRY",
+    "REGKEY"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {
+    "REGISTRY": {
+     "enum": {
+      "2147483648": [
+       "HKEY_CLASSES_ROOT",
+       "confirmed"
+      ],
+      "2147483649": [
+       "HKEY_CURRENT_USER",
+       "confirmed"
+      ],
+      "2147483650": [
+       "HKEY_LOCAL_MACHINE",
+       "confirmed"
+      ],
+      "2147483651": [
+       "HKEY_USERS",
+       "confirmed"
+      ],
+      "2147483653": [
+       "HKEY_CURRENT_CONFIG",
+       "confirmed"
+      ]
+     },
+     "name_kind": "enum",
+     "names": {
+      "2147483648": "HKEY_CLASSES_ROOT",
+      "2147483649": "HKEY_CURRENT_USER",
+      "2147483650": "HKEY_LOCAL_MACHINE",
+      "2147483651": "HKEY_USERS",
+      "2147483653": "HKEY_CURRENT_CONFIG"
+     },
+     "name_status": {
+      "2147483648": "confirmed",
+      "2147483649": "confirmed",
+      "2147483650": "confirmed",
+      "2147483651": "confirmed",
+      "2147483653": "confirmed"
+     },
+     "aliases": {
+      "HKCR": "2147483648",
+      "HKCU": "2147483649",
+      "HKLM": "2147483650",
+      "HKU": "2147483651",
+      "HKCC": "2147483653"
+     }
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {},
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_gesamt_1907.bds"
+  },
+  "DeleteRegKey": {
+   "section": "Registry",
+   "label": "Delete registry key",
+   "elements": [
+    "REGISTRY",
+    "REGKEY"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {
+    "REGISTRY": {
+     "enum": {
+      "2147483648": [
+       "HKEY_CLASSES_ROOT",
+       "confirmed"
+      ],
+      "2147483649": [
+       "HKEY_CURRENT_USER",
+       "confirmed"
+      ],
+      "2147483650": [
+       "HKEY_LOCAL_MACHINE",
+       "confirmed"
+      ],
+      "2147483651": [
+       "HKEY_USERS",
+       "confirmed"
+      ],
+      "2147483653": [
+       "HKEY_CURRENT_CONFIG",
+       "confirmed"
+      ]
+     },
+     "name_kind": "enum",
+     "names": {
+      "2147483648": "HKEY_CLASSES_ROOT",
+      "2147483649": "HKEY_CURRENT_USER",
+      "2147483650": "HKEY_LOCAL_MACHINE",
+      "2147483651": "HKEY_USERS",
+      "2147483653": "HKEY_CURRENT_CONFIG"
+     },
+     "name_status": {
+      "2147483648": "confirmed",
+      "2147483649": "confirmed",
+      "2147483650": "confirmed",
+      "2147483651": "confirmed",
+      "2147483653": "confirmed"
+     },
+     "aliases": {
+      "HKCR": "2147483648",
+      "HKCU": "2147483649",
+      "HKLM": "2147483650",
+      "HKU": "2147483651",
+      "HKCC": "2147483653"
+     }
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {},
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_gesamt_1907.bds"
+  },
+  "SetRegValue": {
+   "section": "Registry",
+   "label": "Set registry value",
+   "elements": [
+    "REGISTRY",
+    "REGKEY",
+    "REGVALUENAME",
+    "VALUE",
+    "REGVALUETYPE",
+    "OPTIONS"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {
+    "REGISTRY": {
+     "enum": {
+      "2147483648": [
+       "HKEY_CLASSES_ROOT",
+       "confirmed"
+      ],
+      "2147483649": [
+       "HKEY_CURRENT_USER",
+       "confirmed"
+      ],
+      "2147483650": [
+       "HKEY_LOCAL_MACHINE",
+       "confirmed"
+      ],
+      "2147483651": [
+       "HKEY_USERS",
+       "confirmed"
+      ],
+      "2147483653": [
+       "HKEY_CURRENT_CONFIG",
+       "confirmed"
+      ]
+     },
+     "name_kind": "enum",
+     "names": {
+      "2147483648": "HKEY_CLASSES_ROOT",
+      "2147483649": "HKEY_CURRENT_USER",
+      "2147483650": "HKEY_LOCAL_MACHINE",
+      "2147483651": "HKEY_USERS",
+      "2147483653": "HKEY_CURRENT_CONFIG"
+     },
+     "name_status": {
+      "2147483648": "confirmed",
+      "2147483649": "confirmed",
+      "2147483650": "confirmed",
+      "2147483651": "confirmed",
+      "2147483653": "confirmed"
+     },
+     "aliases": {
+      "HKCR": "2147483648",
+      "HKCU": "2147483649",
+      "HKLM": "2147483650",
+      "HKU": "2147483651",
+      "HKCC": "2147483653"
+     }
+    },
+    "REGVALUETYPE": {
+     "name_kind": "enum",
+     "names": {
+      "1": "REG_SZ",
+      "2": "REG_EXPAND_SZ",
+      "3": "REG_BINARY",
+      "4": "REG_DWORD",
+      "7": "REG_MULTI_SZ",
+      "11": "REG_QWORD"
+     },
+     "name_status": {
+      "1": "confirmed",
+      "2": "confirmed",
+      "3": "assumption",
+      "4": "confirmed",
+      "7": "confirmed",
+      "11": "confirmed"
+     }
+    },
+    "OPTIONS": {
+     "name_kind": "bits",
+     "names": {
+      "1": "create-if-missing"
+     },
+     "name_status": {
+      "1": "confirmed"
+     }
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {
+    "OPTIONS": "1"
+   },
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_gesamt_1907.bds"
+  },
+  "DeleteRegValue": {
+   "section": "Registry",
+   "label": "Delete registry value",
+   "elements": [
+    "REGISTRY",
+    "REGKEY",
+    "REGVALUENAME"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {
+    "REGISTRY": {
+     "enum": {
+      "2147483648": [
+       "HKEY_CLASSES_ROOT",
+       "confirmed"
+      ],
+      "2147483649": [
+       "HKEY_CURRENT_USER",
+       "confirmed"
+      ],
+      "2147483650": [
+       "HKEY_LOCAL_MACHINE",
+       "confirmed"
+      ],
+      "2147483651": [
+       "HKEY_USERS",
+       "confirmed"
+      ],
+      "2147483653": [
+       "HKEY_CURRENT_CONFIG",
+       "confirmed"
+      ]
+     },
+     "name_kind": "enum",
+     "names": {
+      "2147483648": "HKEY_CLASSES_ROOT",
+      "2147483649": "HKEY_CURRENT_USER",
+      "2147483650": "HKEY_LOCAL_MACHINE",
+      "2147483651": "HKEY_USERS",
+      "2147483653": "HKEY_CURRENT_CONFIG"
+     },
+     "name_status": {
+      "2147483648": "confirmed",
+      "2147483649": "confirmed",
+      "2147483650": "confirmed",
+      "2147483651": "confirmed",
+      "2147483653": "confirmed"
+     },
+     "aliases": {
+      "HKCR": "2147483648",
+      "HKCU": "2147483649",
+      "HKLM": "2147483650",
+      "HKU": "2147483651",
+      "HKCC": "2147483653"
+     }
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {},
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_gesamt_1907.bds"
+  },
+  "StartService": {
+   "section": "Services",
+   "label": "Start service",
+   "elements": [
+    "TYPE",
+    "SERVICENAME",
+    "OPTIONS"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {
+    "TYPE": {
+     "fixed": "48",
+     "status": "confirmed"
+    },
+    "OPTIONS": {
+     "bits": {
+      "1": [
+       "wait until the service function finishes",
+       "confirmed"
+      ],
+      "2": [
+       "no error if the service does not exist",
+       "confirmed"
+      ]
+     },
+     "name_kind": "bits",
+     "names": {
+      "1": "wait",
+      "2": "no-error-if-missing"
+     },
+     "name_status": {
+      "1": "confirmed",
+      "2": "confirmed"
+     }
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {
+    "TYPE": "48",
+    "OPTIONS": "1"
+   },
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_e50f.bds"
+  },
+  "StopService": {
+   "section": "Services",
+   "label": "Stop service",
+   "elements": [
+    "TYPE",
+    "SERVICENAME",
+    "OPTIONS"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {
+    "TYPE": {
+     "fixed": "49",
+     "status": "confirmed"
+    },
+    "OPTIONS": {
+     "bits": {
+      "1": [
+       "wait until the service function finishes",
+       "confirmed"
+      ],
+      "2": [
+       "no error if the service does not exist",
+       "confirmed"
+      ]
+     },
+     "name_kind": "bits",
+     "names": {
+      "1": "wait",
+      "2": "no-error-if-missing"
+     },
+     "name_status": {
+      "1": "confirmed",
+      "2": "confirmed"
+     }
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {
+    "TYPE": "49",
+    "OPTIONS": "1"
+   },
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_e50f.bds"
+  },
+  "DeleteService": {
+   "section": "Services",
+   "label": "Delete service",
+   "elements": [
+    "TYPE",
+    "SERVICENAME",
+    "OPTIONS"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {
+    "TYPE": {
+     "fixed": "50",
+     "status": "confirmed"
+    },
+    "OPTIONS": {
+     "bits": {
+      "1": [
+       "wait until the service function finishes",
+       "confirmed"
+      ],
+      "2": [
+       "no error if the service does not exist",
+       "confirmed"
+      ]
+     },
+     "name_kind": "bits",
+     "names": {
+      "1": "wait",
+      "2": "no-error-if-missing"
+     },
+     "name_status": {
+      "1": "confirmed",
+      "2": "confirmed"
+     }
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {
+    "TYPE": "50",
+    "OPTIONS": "1"
+   },
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_e50f.bds"
+  },
+  "CreateUser": {
+   "section": "User management",
+   "label": "Create user",
+   "elements": [
+    "TARGET",
+    "ACCOUNT",
+    "NAME",
+    "HOMEDIR",
+    "PASSWORD",
+    "LOGONSCRIPT",
+    "COMMENT",
+    "OPTIONS"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {
+    "OPTIONS": {
+     "bits": {
+      "1": [
+       "local account/group (TARGET \\\\{Client}); off = domain (TARGET = domain name)",
+       "confirmed"
+      ],
+      "2": [
+       "user must change password at next logon",
+       "confirmed"
+      ],
+      "4": [
+       "user cannot change password (or: password never expires)",
+       "assumption"
+      ],
+      "8": [
+       "password never expires (or: user cannot change password)",
+       "assumption"
+      ],
+      "16": [
+       "replace bMS variables in the password",
+       "confirmed"
+      ]
+     },
+     "name_kind": "bits",
+     "names": {
+      "1": "local",
+      "2": "must-change-password",
+      "4": "cannot-change-password",
+      "8": "password-never-expires",
+      "16": "replace-vars-in-password"
+     },
+     "name_status": {
+      "1": "confirmed",
+      "2": "confirmed",
+      "4": "assumption",
+      "8": "assumption",
+      "16": "confirmed"
+     }
+    },
+    "PASSWORD": {
+     "note": "encrypted by the Studio, the skill leaves it empty",
+     "status": "confirmed"
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {
+    "NAME": "",
+    "HOMEDIR": "",
+    "PASSWORD": "",
+    "LOGONSCRIPT": "",
+    "COMMENT": ""
+   },
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_gesamt_1907.bds"
+  },
+  "DeleteUser": {
+   "section": "User management",
+   "label": "Delete user",
+   "elements": [
+    "TARGET",
+    "ACCOUNT",
+    "OPTIONS"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {
+    "OPTIONS": {
+     "bits": {
+      "1": [
+       "local account/group (TARGET \\\\{Client}); off = domain (TARGET = domain name)",
+       "confirmed"
+      ],
+      "2": [
+       "error if user does not exist",
+       "confirmed"
+      ],
+      "4": [
+       "also delete local profile (fails if no profile exists)",
+       "confirmed"
+      ]
+     },
+     "name_kind": "bits",
+     "names": {
+      "1": "local",
+      "2": "error-if-missing",
+      "4": "delete-profile"
+     },
+     "name_status": {
+      "1": "confirmed",
+      "2": "confirmed",
+      "4": "confirmed"
+     }
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {},
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_gesamt_1907.bds"
+  },
+  "CreateGroup": {
+   "section": "User management",
+   "label": "Create user group",
+   "elements": [
+    "TARGET",
+    "NAME",
+    "COMMENT",
+    "OPTIONS"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {
+    "OPTIONS": {
+     "bits": {
+      "1": [
+       "local account/group (TARGET \\\\{Client}); off = domain (TARGET = domain name)",
+       "confirmed"
+      ],
+      "2": [
+       "unknown, set in all exports",
+       "open"
+      ]
+     },
+     "name_kind": "bits",
+     "names": {
+      "1": "local"
+     },
+     "name_status": {
+      "1": "confirmed"
+     }
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {
+    "COMMENT": ""
+   },
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_gesamt_1907.bds"
+  },
+  "DeleteGroup": {
+   "section": "User management",
+   "label": "Delete user group",
+   "elements": [
+    "TARGET",
+    "GROUP",
+    "OPTIONS"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {
+    "OPTIONS": {
+     "bits": {
+      "1": [
+       "local account/group (TARGET \\\\{Client}); off = domain (TARGET = domain name)",
+       "confirmed"
+      ],
+      "2": [
+       "no error if the group does not exist",
+       "confirmed"
+      ]
+     },
+     "name_kind": "bits",
+     "names": {
+      "1": "local",
+      "2": "no-error-if-missing"
+     },
+     "name_status": {
+      "1": "confirmed",
+      "2": "confirmed"
+     }
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {},
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_include_deletegroup.bds"
+  },
+  "AddUserToGroup": {
+   "section": "User management",
+   "label": "Add user to group",
+   "elements": [
+    "TARGET",
+    "ACCOUNT",
+    "GROUP",
+    "OPTIONS"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {
+    "OPTIONS": {
+     "bits": {
+      "1": [
+       "local account/group (TARGET \\\\{Client}); off = domain (TARGET = domain name)",
+       "confirmed"
+      ]
+     },
+     "name_kind": "bits",
+     "names": {
+      "1": "local"
+     },
+     "name_status": {
+      "1": "confirmed"
+     }
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {},
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_gesamt_1907.bds"
+  },
+  "RemoveUserFromGroup": {
+   "section": "User management",
+   "label": "Remove user from group",
+   "elements": [
+    "TARGET",
+    "ACCOUNT",
+    "GROUP",
+    "OPTIONS"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {
+    "OPTIONS": {
+     "bits": {
+      "1": [
+       "local account/group (TARGET \\\\{Client}); off = domain (TARGET = domain name)",
+       "confirmed"
+      ]
+     },
+     "name_kind": "bits",
+     "names": {
+      "1": "local"
+     },
+     "name_status": {
+      "1": "confirmed"
+     }
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {},
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_gesamt_1907.bds"
+  },
+  "CreateShare": {
+   "section": "Network",
+   "label": "Create share",
+   "elements": [
+    "NAME",
+    "PATH",
+    "COMMENT",
+    "MAXUSERS"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {},
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {
+    "COMMENT": "",
+    "MAXUSERS": "0"
+   },
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_gesamt_1907.bds"
+  },
+  "RemoveShare": {
+   "section": "Network",
+   "label": "Remove share",
+   "elements": [
+    "NAME"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {},
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {},
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [
+    "NAME"
+   ],
+   "export": "studio_gesamt_1907.bds"
+  },
+  "MountShare": {
+   "section": "Network",
+   "label": "Connect share",
+   "elements": [
+    "SERVER",
+    "NAME",
+    "DRIVE",
+    "ACCOUNT",
+    "OPTIONS"
+   ],
+   "after_data": [],
+   "repeatable": [],
+   "values": {
+    "DRIVE": {
+     "enum_note": "0 = no drive letter, 65-90 = ASCII drive letter A-Z",
+     "status": "confirmed",
+     "name_kind": "enum",
+     "names": {
+      "0": "none",
+      "65": "A",
+      "66": "B",
+      "67": "C",
+      "68": "D",
+      "69": "E",
+      "70": "F",
+      "71": "G",
+      "72": "H",
+      "73": "I",
+      "74": "J",
+      "75": "K",
+      "76": "L",
+      "77": "M",
+      "78": "N",
+      "79": "O",
+      "80": "P",
+      "81": "Q",
+      "82": "R",
+      "83": "S",
+      "84": "T",
+      "85": "U",
+      "86": "V",
+      "87": "W",
+      "88": "X",
+      "89": "Y",
+      "90": "Z"
+     },
+     "name_status": {
+      "0": "confirmed",
+      "65": "confirmed",
+      "66": "confirmed",
+      "67": "confirmed",
+      "68": "confirmed",
+      "69": "confirmed",
+      "70": "confirmed",
+      "71": "confirmed",
+      "72": "confirmed",
+      "73": "confirmed",
+      "74": "confirmed",
+      "75": "confirmed",
+      "76": "confirmed",
+      "77": "confirmed",
+      "78": "confirmed",
+      "79": "confirmed",
+      "80": "confirmed",
+      "81": "confirmed",
+      "82": "confirmed",
+      "83": "confirmed",
+      "84": "confirmed",
+      "85": "confirmed",
+      "86": "confirmed",
+      "87": "confirmed",
+      "88": "confirmed",
+      "89": "confirmed",
+      "90": "confirmed"
+     }
+    }
+   },
+   "layout": {
+    "glued": [],
+    "selfclose": [],
+    "attrs": {}
+   },
+   "defaults": {
+    "ACCOUNT": "1#00#0#0#",
+    "OPTIONS": "3"
+   },
+   "attr_defaults": {
+    "breakpoint": "0",
+    "ignore_error": "0",
+    "comment": "0",
+    "is_included": "0",
+    "logging_enabled": "1"
+   },
+   "inline": [],
+   "export": "studio_gesamt_1907.bds"
+  }
+ }
+}

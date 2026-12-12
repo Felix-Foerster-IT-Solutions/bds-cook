@@ -1,0 +1,32 @@
+bds-plan 1
+# Standard template for a bDS script. "bds_tool.py new Name.bdsplan" copies it and fills the
+# [[...]] placeholders: First Name, Last Name, Company (from bds-user.ini), Title, Description,
+# Date, Version. Lines starting with # are notes and never reach the script.
+# Your own template: copy this file, change it, and name it in bds-user.ini (script_template).
+# Keep the line "#@body": everything above it is the header, the part below is the body
+# (a recipe replaces the body).
+Script
+  Name: [[Title]]
+  Version: [[Version]]
+  Author: [[First Name]] [[Last Name]] ([[Company]])
+  Comment: [[Description]]
+
+Comment ################################################################################################################
+    Comment Author: [[First Name]] [[Last Name]] ([[Company]])
+        Comment Version: [[Version]]
+    Comment Last modified by: [[First Name]] [[Last Name]] ([[Company]])
+        Comment Last modified: [[Date]]
+        Comment Version: [[Version]]
+            Comment Changelog:
+                Comment initial development
+    Comment -------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+    Comment Description:
+        Comment [[Description]]
+Comment ################################################################################################################
+#@body
+Comment === SETUP === parameters and variables
+Comment === CHECK === preconditions, exit early if there is nothing to do
+Comment === RUN === install, uninstall or configure
+Comment === VERIFY === confirm the result
+Comment === CLEANUP === remove temporary files, reset modes
+Comment === EXIT === result messages and fallback

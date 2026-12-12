@@ -1,0 +1,65 @@
+bds-plan 1
+# Recipe: Install an EXE setup silently; skips if already installed
+# Use:    bds_tool.py new Name.bdsplan --recipe exe-install --title "..." --description "..." --set "Name=value" ...
+# Values: App Name = display name as listed under installed apps. * and ? are allowed: the
+#           lookup then answers FOUND as soon as one product matches
+#         Setup File = full path, e.g. {DIP}\Vendor\App\setup.exe
+#         Silent Options = the vendor's silent parameters, e.g. /S or /VERYSILENT /NORESTART
+#         Success Codes = exit codes that count as success, e.g. 0;3010
+# Exits:  success "already installed" | error "setup failed" | error "not listed afterwards" |
+#         success "restart required" | success
+# Ask the user for the silent parameters and success codes; they differ per vendor.
+# The lookup is the subroutine FindApp: installed software is listed per view. Without x64 mode
+# bDS sees only 32-bit products, in x64 mode only 64-bit products (test 4.1), so it looks in both.
+# {AppView} tells where the product was found (x86 or x64).
+#@body
+Comment === SETUP === parameters and variables
+SetVar AppName = [[App Name]]
+SetVar SetupFile = [[Setup File]]
+SetVar SetupOptions = [[Silent Options]]
+Comment === CHECK === preconditions, exit early if there is nothing to do
+CallSubroutine FindApp
+Conditional {App} = FOUND
+    EndBDS
+      RETURNMESSAGE: {AppName} is already installed, nothing to do
+      RETURNMODESTR: success
+Comment === RUN === install, uninstall or configure
+LaunchProcess
+  COMMAND: {SetupFile}
+  PARAM: {SetupOptions}
+  RETURNCODES: [[Success Codes]]
+  VARNAME: ExitCode
+  ignore_error: 1
+Conditional {BDScript.LastResult} = FAILED
+    EndBDS
+      RETURNMESSAGE: Installation of {AppName} failed: setup exit code {ExitCode}
+      RETURNMODESTR: error
+Comment === VERIFY === confirm the result
+CallSubroutine FindApp
+Conditional {App} <> FOUND
+    EndBDS
+      RETURNMESSAGE: The setup reported success (exit code {ExitCode}), but {AppName} is not listed as installed
+      RETURNMODESTR: error
+Comment === CLEANUP === remove temporary files, reset modes
+Comment === EXIT === result messages and fallback
+Conditional {ExitCode} = 3010
+    EndBDS
+      RETURNMESSAGE: {AppName}: done, restart required (exit code 3010)
+      RETURNMODESTR: success
+EndBDS
+  RETURNMESSAGE: {AppName} installed
+  RETURNMODESTR: success
+Subroutine FindApp
+    SetVar AppView = x86
+    EvalVar
+      VARNAME: App
+      SOURCE: InstalledSoftwareInfo
+      Name: {AppName}
+    Conditional {App} <> FOUND
+        SetVar AppView = x64
+        SetX64Mode on
+        EvalVar
+          VARNAME: App
+          SOURCE: InstalledSoftwareInfo
+          Name: {AppName}
+        SetX64Mode off

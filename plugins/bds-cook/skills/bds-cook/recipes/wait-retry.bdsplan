@@ -1,0 +1,42 @@
+bds-plan 1
+# Recipe: Wait until a file exists, checking again every few seconds, and give up after a number of tries
+# Use:    bds_tool.py new Name.bdsplan --recipe wait-retry --title "..." --description "..." --set "Name=value" ...
+# Values: File Path = the file to wait for
+# Exits:  error "did not appear" | success
+# MaxTries times the Wait duration is the longest waiting time (30 x 10 s = 5 minutes).
+# The same loop works for any probe: replace the EvalVar (ProcessInfo, Registry ...) and the
+# condition. Always keep the counter, a loop without one never ends.
+#@body
+Comment === SETUP === parameters and variables
+SetVar WaitFor = [[File Path]]
+SetVar MaxTries = 30
+SetVar Tries = 0
+Comment === CHECK === preconditions, exit early if there is nothing to do
+Comment === RUN === install, uninstall or configure
+Label CheckAgain
+EvalVar
+  VARNAME: Probe
+  SOURCE: FileInfo
+  FileTimes: 0
+  Name: {WaitFor}
+Conditional {Probe} = FOUND
+    GotoLabel Found
+EvalVar
+  VARNAME: Tries
+  SOURCE: Expression
+  Expression: {Tries}+1
+Conditional {Tries} < {MaxTries}
+    Wait
+      TYPE: Duration
+      Duration: 10
+    GotoLabel CheckAgain
+EndBDS
+  RETURNMESSAGE: {WaitFor} did not appear after {Tries} checks
+  RETURNMODESTR: error
+Label Found
+Comment === VERIFY === confirm the result
+Comment === CLEANUP === remove temporary files, reset modes
+Comment === EXIT === result messages and fallback
+EndBDS
+  RETURNMESSAGE: {WaitFor} exists (after {Tries} waits)
+  RETURNMODESTR: success

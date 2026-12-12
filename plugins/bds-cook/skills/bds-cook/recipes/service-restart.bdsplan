@@ -1,0 +1,54 @@
+bds-plan 1
+# Recipe: Restart a Windows service and confirm that it is running
+# Use:    bds_tool.py new Name.bdsplan --recipe service-restart --title "..." --description "..." --set "Name=value" ...
+# Values: Service Name = the internal service name (not the display name), e.g. Spooler
+# Exits:  error "could not stop" | error "could not start" | error "not running" | success
+# Both service actions wait and fail if the service does not exist.
+#@body
+Comment === SETUP === parameters and variables
+SetVar ServiceName = [[Service Name]]
+Comment === CHECK === preconditions, exit early if there is nothing to do
+Comment === RUN === install, uninstall or configure
+StopService
+  SERVICENAME: {ServiceName}
+  OPTIONS: wait
+  ignore_error: 1
+Conditional {BDScript.LastResult} = FAILED
+    EndBDS
+      RETURNMESSAGE: Service {ServiceName} could not be stopped (does it exist?)
+      RETURNMODESTR: error
+StartService
+  SERVICENAME: {ServiceName}
+  OPTIONS: wait
+  ignore_error: 1
+Conditional {BDScript.LastResult} = FAILED
+    EndBDS
+      RETURNMESSAGE: Service {ServiceName} was stopped but could not be started again
+      RETURNMODESTR: error
+Comment === VERIFY === confirm the result
+RunEmbeddedScript
+  SCRIPTLANGUAGE: PowerShell
+  RETURNCODES: 0
+  VARNAME: ServiceState
+  ignore_error: 1
+  SCRIPT:
+    | # Why embedded: no building block reads the state of a service.
+    | # Exit codes: 0 = running, 2 = service not found, 3 = not running, 99 = unhandled error
+    | trap { exit 99 }
+    | $name = @'
+    | {ServiceName}
+    | '@
+    | $svc = Get-Service -Name $name -ErrorAction SilentlyContinue
+    | if (-not $svc) { exit 2 }
+    | if ($svc.Status -ne 'Running') { exit 3 }
+    | exit 0
+    |
+Conditional {BDScript.LastResult} = FAILED
+    EndBDS
+      RETURNMESSAGE: Service {ServiceName} is not running after the restart (state {ServiceState}: 2 = not found, 3 = not running)
+      RETURNMODESTR: error
+Comment === CLEANUP === remove temporary files, reset modes
+Comment === EXIT === result messages and fallback
+EndBDS
+  RETURNMESSAGE: Service {ServiceName} restarted
+  RETURNMODESTR: success
