@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.png" alt="bDS-Cook – Deploy Script Kitchen" width="100%">
+</p>
+
 # bDS-Cook
 
 Skills for Claude that **create, review and modify baramundi Deploy Scripts** (`.bds`) for baramundi
