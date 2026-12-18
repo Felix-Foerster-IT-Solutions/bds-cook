@@ -4,9 +4,11 @@
 
 # bDS-Cook
 
-Skills for Claude that **create, review and modify baramundi Deploy Scripts** (`.bds`) for baramundi
-Automation Studio. Describe in your own words what should happen on the client, answer a few questions,
+Skills for Claude, Microsoft Copilot Cowork and ChatGPT that **create, review and modify baramundi Deploy
+Scripts** (`.bds`) for baramundi Automation Studio. Describe in your own words what should happen on the client, answer a few questions,
 and get a `.bds` file that opens in the Studio, together with a hand-over sheet that says how to test it.
+bDS-Cook is built as a Claude skill; every release also offers matching editions for Microsoft Copilot Cowork and
+ChatGPT with the same knowledge, generator and checker (see [Install](#install)).
 
 > **Unofficial community project.** Not a product of baramundi software GmbH and not reviewed by baramundi.
 > Always run a generated script on a test device before you use it in production.
@@ -49,6 +51,8 @@ Target: baramundi **2026 R1** (format version 2420); format version 2620 for 202
 | `/bds-cook-explain`, `/bds-cook-docs` | the flow in words, glossary and decisions |
 | `/bds-cook-testplan` | step-by-step test instructions for the Studio |
 | `/bds-cook-lookup`, `/bds-cook-learn` | look up a building block; feed a Studio test result back into the references |
+
+In ChatGPT start with `@bDS-Cook` (for example `@bDS-Cook review`) or call a command as `$bds-cook-review`.
 
 You do not need the commands: just ask, for example
 
@@ -109,13 +113,39 @@ Download `bds-cook-claude-plugin-<version>.zip` from the [releases](../../releas
 **Plugins** in the sidebar > **Add** > **Upload plugin**. Code execution must be on. The release also holds single skill ZIPs and a
 ZIP for `~/.claude/skills/`.
 
+**Microsoft Copilot Cowork**
+
+bDS-Cook is built as a Claude skill. Each release also holds `bds-cook-copilot-cowork-<version>.zip`, a matching
+edition for Microsoft Copilot Cowork with the same knowledge, generator and checker, repackaged for Cowork's limits.
+This edition is offered only as a release download, not as files in this repository.
+
+Download the ZIP from the [releases](../../releases). In the Microsoft 365 Copilot app, open **Plugins** in the side
+menu, select the **Cowork** tab at the top, then **Add** > **Upload** and choose the ZIP. Your tenant may need to allow custom uploads; an admin can also deploy it
+to groups or the whole organisation in the Microsoft 365 admin center. A Microsoft 365 Copilot licence is required,
+and Cowork on mobile does not support custom plugins. The commands work as in Claude, for example `/bds-cook-review`.
+
+**ChatGPT (desktop app or web)**
+
+Each release also holds `bds-cook-chatgpt-<version>.zip`, the same skills as a ChatGPT plugin (with the generator and
+checker), tested in the ChatGPT desktop app on Windows and in the browser. Like the Cowork edition it is offered only
+as a release download, not as files in this repository.
+
+Download the ZIP from the [releases](../../releases). In ChatGPT open **Plugins** in the sidebar, upload the ZIP as your
+own plugin and select **Install plugin** (in the browser the button may read **Connect**). Start each request with
+`@bDS-Cook`, for example `@bDS-Cook new short install 7-Zip silently from {DIP}`; the commands also work as
+`$bds-cook-review` and so on. Whether you can upload plugins depends on your plan and workspace settings.
+
+In the desktop app the files land in the chat's working folder: without a project in
+`Documents\Codex\<date>\<chat name>`, or in the folder you attach to a project (**Edit project** > **Add folder**).
+To change an existing script, copy it into that folder first.
+
 ### Your name and settings
 
-Your name and company are not part of the skill. Put them into `bds-user.ini` in your script folder or in
+Your name and company are not part of the skill, and it never takes them from your account or profile. Put them into `bds-user.ini` in your script folder or in
 `<user folder>\.bds-cook\` (sample: `plugins/bds-cook/skills/bds-cook/templates/bds-user.sample.ini`). The skill asks once if it
 finds none. The same file sets the format version and can point to your own header templates.
 
-## The tool without Claude
+## The tool on its own
 
 The checker and generator are plain Python 3 (standard library only) and work on their own. They are in
 `plugins/bds-cook/skills/bds-cook/scripts/`:
